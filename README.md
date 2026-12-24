@@ -30,10 +30,18 @@ Katalog awal berisi 2.041 produk. Dari jumlah itu, 106 memiliki keterangan pasar
 
 ## Mengambil kode dari GitHub
 
+**Untuk mencoba fitur tamu**, jalankan dua perintah pertama, lalu ikuti [petunjuk edisi tamu statis](#membuat-edisi-tamu-statis). Jalur ini memerlukan Python dan PHP CLI saja. **Untuk aplikasi lengkap**, jalankan juga perintah Composer. Siapkan ekstensi ZIP pada PHP CLI atau sediakan `unzip` atau `7z` di PATH agar Composer dapat mengekstrak paket.
+
 ```powershell
 git clone https://github.com/WinalfiHaifan/rona-skincare.git
 Set-Location rona-skincare
 composer install --no-dev --prefer-dist --no-interaction
+```
+
+Jika PHP XAMPP memiliki `ext\php_zip.dll` tetapi ekstensi tersebut belum aktif, gunakan alternatif berikut untuk satu kali instalasi. Sesuaikan jalur berkas dengan komputer yang dipakai. Opsi `-d` berlaku hanya selama proses berjalan.
+
+```powershell
+& 'D:\XAMPP\php\php.exe' -d extension=zip 'C:\lokasi\composer.phar' install --no-dev --prefer-dist --no-interaction
 ```
 
 Ikuti [pemasangan Windows](#pemasangan-windows) setelah dependensi tersedia. Repositori ini memuat kode dan katalog bawaan. Data pengguna, kredensial instalasi, basis data aktif, dan dokumen akademik berada di luar repositori. Berkas pada folder `Bukti Uji` dan `Laporan` yang disebut dalam petunjuk hanya tersedia di paket TA terpisah.
