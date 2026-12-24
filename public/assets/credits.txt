@@ -1,4 +1,4 @@
-# Katalog tambahan Rona 3.0
+# Katalog tambahan Rona 3.1
 
 Data dicatat pada **24 Desember 2026**. Himpunan tambahan membantu penelusuran. `reviewed: false` menandai entri yang belum ditinjau ahli. Hasil pemeriksaan program tercatat di [catalog-evidence.json](catalog-evidence.json).
 
@@ -6,17 +6,28 @@ Data dicatat pada **24 Desember 2026**. Himpunan tambahan membantu penelusuran. 
 |---|---|---|
 | [products.json](products.json) | 30 produk acuan, 28 daftar lengkap di sumber dan dua daftar bahan pilihan | Halaman merek pada kolom `url` dan `sourceSection` masing-masing produk |
 | [ingredients.json](ingredients.json) | 80 nama pokok dan 20 alias awal untuk analisis | Rujukan per bahan pada kolom `source` |
-| [extended-products.json](extended-products.json) | 2.011 produk komunitas dengan komposisi yang dilaporkan sumber | Open Beauty Facts, Rama Yuda dan Nessa Green |
+| [extended-products.json](extended-products.json) | 2.064 produk tambahan dengan komposisi atau bahan pilihan dari sumber | Open Beauty Facts, Rama Yuda, Nessa Green dan halaman merek |
+| [id-label-facts.json](id-label-facts.json) | 53 catatan bahan pilihan Indonesia yang sudah termasuk dalam katalog tambahan | Halaman produk Somethinc, Avoskin, Wardah dan Kahf |
 | [obf-selection.tsv.gz](obf-selection.tsv.gz) | Ekstrak 520 baris × 11 kolom generasi pertama | Kontributor Open Beauty Facts |
 | [obf-more.tsv.gz](obf-more.tsv.gz) | Ekstrak 704 baris × 11 kolom tambahan | Kontributor Open Beauty Facts |
 | [indonesia-index.json](indonesia-index.json) | Indeks terpisah 19.202 nomor registrasi tanpa komposisi | Isra Nurul Habibi, arsip sekunder dari Cek BPOM |
 | [glossary.json](glossary.json) | 5.000 nama bahan, 2.228 istilah alternatif dan fungsi umum | Uni Eropa, arsip CosIng dan lampiran EU 2025/1175 |
 
+## Perubahan Rona 3.1
+
+Rilis ini memuat 2.094 produk dari 690 label merek (683 sesudah normalisasi). Jumlah tersebut mencakup 2.039 daftar bahan yang dilaporkan lengkap di sumber dan 55 daftar bahan pilihan. Terdapat 159 entri dengan rujukan pasar Indonesia, termasuk 53 tambahan. Cakupan ini masih di bawah sasaran 500 produk Indonesia. Tidak ada penetapan pasar berdasarkan kode batang atau kecocokan nama dengan arsip registrasi. Indeks 19.202 nomor tetap terpisah.
+
+Tambahan Indonesia memuat 23 produk [Somethinc](https://www.somethinc.com/id/product/detail/ceraplumptm-hydralift-moisturizer-gel), 12 [Avoskin](https://www.avoskinbeauty.com/product/toner-avoskin-miraculous-refining-100-ml-aha-bha-pha-eksfoliasi-kulit), sembilan [Wardah](https://www.wardahbeauty.com/id/product/skincare/c-defense-face-mist) dan sembilan [Kahf](https://www.kahfeveryday.com/product/kahf-acne-clear-post-acne-repair-niosome-serum/). Setiap baris dalam [catatan fakta](id-label-facts.json) berisi URL varian, merek, nama, kategori untuk pencarian dan pilihan istilah bahan. Nama varian diringkas dengan menghapus pengulangan merek atau frasa promosi. Rona hanya mencatat fakta dari daftar komposisi pada halaman berbahasa Indonesia atau situs merek untuk Indonesia. Tidak ada foto, uraian pemasaran, harga atau ulasan yang disalin dari halaman ini. Produsen tetap memegang hak atas materi mereknya. Pencantuman alamat sumber tidak memberikan izin umum untuk menyalin halaman atau gambarnya.
+
+Penelusuran dimulai dari peta situs dan tautan varian produk perawatan wajah. Halaman tanpa daftar bahan yang dapat dipisahkan, varian tidak jelas, paket dan kecocokan dengan katalog sebelumnya disisihkan. Dari daftar pada halaman produk, hanya istilah yang cocok dengan nama glosarium sesudah penyamaan spasi dan kapitalisasi dipilih. Nama pokok didahulukan, diikuti istilah lain menurut abjad. Catatan memuat paling banyak 12 nama per varian dan setidaknya satu nama pokok. Seluruh 53 produk memakai `scope=highlights` dan `reviewed=false`. Ketiadaan suatu nama di catatan ini tidak membuktikan bahwa produk bebas bahan tersebut. Periksa komposisi pada kemasan dan varian setempat. Foto tambahan lokal seluruhnya berasal dari Open Beauty Facts.
+
+Urutan 2.041 produk sebelumnya tetap sama, termasuk 30 produk untuk 435 kombinasi acuan. Penambahan dimulai pada nomor 2.042. Pengimpor mempertahankan kamus analisis dan glosarium 3.0, menambahkan catatan Indonesia menggunakan ID stabil dari URL dan memeriksa kembali cakupan. Dari 58.165 kemunculan istilah, 49.648 cocok dengan nama glosarium dan 10.378 dengan nama atau alias analisis. Ada 2.086 himpunan istilah unik. Jumlah tersebut mencakup daftar parsial dan tidak menunjukkan banyaknya formula berbeda.
+
 ## Produk dan foto komunitas
 
 **Sumber data dan foto © kontributor [Open Beauty Facts](https://world.openbeautyfacts.org/).** Mengikuti [ketentuan penggunaan ulang](https://world.openbeautyfacts.org/data), Rona menyediakan basis data turunannya dalam `extended-products.json`, `obf-selection.tsv.gz` dan `obf-more.tsv.gz` dengan [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1.0/). Isi individual tersedia menurut [Database Contents License 1.0](https://opendatacommons.org/licenses/dbcl/1.0/). Paket memuat berkas yang dapat dibaca langsung dan [kode transformasi](../tools/import_catalog.py). Pertahankan atribusi serta tautan lisensi saat mendistribusikan data. Jika mengumumkan atau menggunakan turunannya secara publik, sediakan juga basis data turunan tersebut sesuai ODbL.
 
-Foto produk dari kontributor Open Beauty Facts tersedia dengan [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Berkas `public/assets/obf-<GTIN>.jpg` merupakan salinan thumbnail depan dari sumber tanpa penyuntingan. Untuk setiap foto, cocokkan GTIN pada nama berkas dengan `barcode` dalam [indeks produk](extended-products.json). Kolom `url` mengarah ke halaman produk dan riwayat kontribusinya. Kolom `image` menyimpan URL foto depan dan `ingredientImage` menyimpan URL foto label bahan. Dari 1.224 GTIN, sebanyak 1.162 memiliki URL foto depan, 819 memiliki URL foto label dan 810 memiliki keduanya. Sebanyak 520 foto depan juga terpasang secara lokal. Kolom kosong berarti foto atau GTIN tidak tersedia untuk entri tersebut. Keberadaan tautan tidak menjamin akses selamanya. Jumlah salinan lokal tercatat pada `community.localFrontJpegs`. Merek, logo, desain grafis pada kemasan dan hak pihak lain dapat memiliki ketentuan tersendiri. Penggunaan nama atau gambar produk tidak menyatakan dukungan dari produsen.
+Foto produk dari kontributor Open Beauty Facts tersedia dengan [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Berkas `public/assets/obf-<GTIN>.jpg` merupakan salinan thumbnail depan dari sumber tanpa penyuntingan. Untuk setiap foto, cocokkan GTIN pada nama berkas dengan `barcode` dalam [indeks produk](extended-products.json). Kolom `url` mengarah ke halaman produk dan riwayat kontribusinya. Kolom `image` menyimpan URL foto depan dan `ingredientImage` menyimpan URL foto label bahan. Dari 1.224 GTIN, sebanyak 1.162 memiliki URL foto depan, 819 memiliki URL foto label dan 810 memiliki keduanya. Sebanyak 820 foto depan juga terpasang secara lokal, termasuk 300 tambahan pada rilis 3.1. Kolom kosong berarti foto atau GTIN tidak tersedia untuk entri tersebut. Keberadaan tautan tidak menjamin akses selamanya. Jumlah salinan lokal tercatat pada `community.localFrontJpegs`. Merek, logo, desain grafis pada kemasan dan hak pihak lain dapat memiliki ketentuan tersendiri. Penggunaan nama atau gambar produk tidak menyatakan dukungan dari produsen.
 
 ### Pemilihan generasi pertama
 
@@ -72,7 +83,9 @@ Untuk membandingkan ekstrak dengan ekspor penuh asli, tambahkan `--dump <lokasi-
 
 ```powershell
 python tools/import_catalog.py --rebuild
-python tools/import_catalog.py --rebuild --photos 520
+python tools/import_catalog.py --rebuild --photos 820
+python tools/export_pairs.py
+python tools/export_pairs.py --check
 ```
 
-Tanpa `--check`, perintah tersebut menulis ulang tiga JSON tambahan dan catatan validasi. Pilihan `--photos` meminta thumbnail yang belum tersedia untuk 520 produk awal secara berurutan, mengikuti [panduan unduhan gambar](https://openfoodfacts.github.io/openfoodfacts-server/api/how-to-download-images/). Akses jaringan atau kondisi server dapat membatasi pengunduhan. Jangan mengubah `products.json`, `ingredients.json` atau data pengguna saat memperbarui ekstrak. Pemeriksaan ini menguji konsistensi teknis. Peninjauan ahli, verifikasi kemasan dan pengujian pengguna merupakan kegiatan terpisah.
+Tanpa `--check`, impor menulis ulang tiga JSON tambahan dan catatan validasi. Pilihan `--photos` meminta thumbnail yang belum tersedia secara berurutan, mengikuti [panduan unduhan gambar](https://openfoodfacts.github.io/openfoodfacts-server/api/how-to-download-images/). Akses jaringan atau kondisi server dapat membatasi pengunduhan. Jangan mengubah `products.json`, `ingredients.json` atau data pengguna saat memperbarui ekstrak. Ekspor pasangan memeriksa seluruh 2.191.371 baris dalam empat CSV. Pemeriksaan ini menguji konsistensi teknis. Peninjauan ahli, verifikasi kemasan dan pengujian pengguna merupakan kegiatan terpisah.

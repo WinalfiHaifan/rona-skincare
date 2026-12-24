@@ -53,7 +53,7 @@ export function productCard(product){
     return {
         id:product.slug,name:product.brand+' '+product.name,category:product.category,source:product.url,
         sessions:[],entries,
-        label:{slug:product.slug,ingredients:product.ingredients,outside,barcode:product.barcode,scope:product.local?'local':product.reviewed===false?'community':product.scope,partial:product.scope==='highlights',market:product.market,checked:product.checked,section:product.sourceSection,url:product.url}
+        label:{slug:product.slug,ingredients:product.ingredients,outside,barcode:product.barcode,scope:product.local?'local':product.scope==='highlights'?'highlights':product.reviewed===false?'community':product.scope,partial:product.scope==='highlights',market:product.market,checked:product.checked,section:product.sourceSection,url:product.url}
     }
 }
 export function composition(label) {

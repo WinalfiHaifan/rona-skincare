@@ -1,4 +1,4 @@
-"""Export and verify the Rona 3.0 reference pairs. No user database or network access."""
+"""Export and verify the Rona 3.1 reference pairs. No user database or network access."""
 from __future__ import annotations
 import argparse
 import csv
@@ -13,10 +13,10 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 APP = Path(__file__).resolve().parents[1]
 DATA = APP / 'data'
-DEST = APP.parent / 'output' / 'Rona3' / 'Pasangan_Rona_3.zip'
+DEST = APP.parent / 'output' / 'Rona31' / 'Pasangan_Rona_31.zip'
 CHUNK = 700_000
-EXPECTED = (2_081_820, 1_728_915, 352_905, 48_051_372)
-SOURCES = ['products.json', 'extended-products.json', 'ingredients.json']
+EXPECTED = (2_191_371, 1_817_143, 374_228, 50_822_723)
+SOURCES = ['products.json', 'extended-products.json', 'ingredients.json', 'id-label-facts.json', 'SOURCES.md']
 HEAD = ['id_produk_a', 'id_produk_b', 'jumlah_irisan', 'id_bahan_irisan', 'jumlah_kandidat']
 PRODUCT_HEAD = ['id_produk', 'slug', 'merek', 'nama', 'kategori', 'pasar', 'cakupan',
                 'jenis_sumber', 'jumlah_id_bahan', 'id_bahan', 'bagian_sumber', 'url']
@@ -45,8 +45,8 @@ def lookup_tables():
     core = read(SOURCES[0])
     products = core + read(SOURCES[1])
     ingredients = read(SOURCES[2])
-    require(len(core) == 30 and len(products) == 2041 and len(ingredients) == 80,
-            'Rilis ini memerlukan berkas acuan Rona 3.0.')
+    require(len(core) == 30 and len(products) == 2094 and len(ingredients) == 80,
+            'Rilis ini memerlukan berkas acuan Rona 3.1.')
     lookup, itable, ptable, sets = {}, [INGREDIENT_HEAD], [PRODUCT_HEAD], []
     for item in ingredients:
         ident = item['id']
@@ -63,7 +63,7 @@ def lookup_tables():
             'Pilihan' if item['scope'] == 'highlights' else 'Daftar di sumber',
             item.get('source', 'Acuan dari merek'), len(ids), '|'.join(map(str, sorted(ids))),
             item['sourceSection'], item['url'])])
-    require(sum(map(len, sets)) == 10093, 'Jumlah pemetaan berubah.')
+    require(sum(map(len, sets)) == 10378, 'Jumlah pemetaan berubah.')
     return ptable, itable, sets
 
 
@@ -84,7 +84,7 @@ def csvfile(z, filename, mode):
 
 
 def readme():
-    return """RONA 3.0
+    return """RONA 3.1
 Pasangan produk per 24 Desember 2026
 
 1. Cara membaca
@@ -92,15 +92,16 @@ Ekstrak ZIP, buka produk.csv dan bahan.csv, lalu pilih satu berkas pasangan.
 Jika kolom menyatu di Excel, impor dari Teks/CSV. Gunakan UTF-8 dan pemisah titik koma.
 Pertahankan kolom daftar ID sebagai teks. Setiap bagian memiliki satu baris judul.
 Tanda | memisahkan ID dalam satu daftar. Kolom daftar kosong berarti tidak ada irisan ID.
-Nomor produk 1 sampai 2.041 ditetapkan menurut urutan rilis, bukan kode batang.
+Nomor produk 1 sampai 2.094 ditetapkan menurut urutan rilis. ID 1 sampai 2.041 sama dengan rilis 3.0.
 Kolom slug pada produk.csv menghubungkan nomor ini dengan entri aplikasi.
 Pada entri Open Beauty Facts, kode GTIN mengikuti awalan obf- dalam slug.
 
 2. Isi ekspor
 pasangan_01.csv berisi 700.000 pasangan.
 pasangan_02.csv berisi 700.000 pasangan.
-pasangan_03.csv berisi 681.820 pasangan.
-Sebanyak 2.081.820 pasangan unik mencakup seluruh kombinasi dua produk yang berbeda.
+pasangan_03.csv berisi 700.000 pasangan.
+pasangan_04.csv berisi 91.371 pasangan.
+Sebanyak 2.191.371 pasangan unik mencakup seluruh kombinasi dua produk yang berbeda.
 Urutan menaik menurut ID produk pertama kemudian kedua. A selalu lebih kecil dari B.
 Pemisahan berkas dapat terjadi di tengah rangkaian untuk produk A yang sama.
 Jangan menumpuk seluruh baris dalam satu lembar Excel.
@@ -114,14 +115,15 @@ Contoh pertama memakai produk 1 dan 2. Irisannya ID 2 (Niacinamide).
 Terdapat 4 × 2 − 1 = 7 kandidat bahan berbeda pada pasangan ini.
 
 4. Hasil dan batas penafsiran
-Dari 2.081.820 pasangan, 1.728.915 berbagi satu atau lebih identitas bahan.
-Sebanyak 352.905 pasangan tidak memiliki irisan di kamus analisis awal.
-Total 48.051.372 kandidat menghitung ulang pasangan bahan pada asal produk yang berbeda.
+Dari 2.191.371 pasangan, 1.817.143 berbagi satu atau lebih identitas bahan.
+Sebanyak 374.228 pasangan tidak memiliki irisan di kamus analisis awal.
+Total 50.822.723 kandidat menghitung ulang pasangan bahan pada asal produk yang berbeda.
 Kamus analisis awal memuat 80 identitas dan 20 alias. Glosarium tidak dipakai sebagai kamus analisis.
-Produsen hanya mencantumkan bahan pilihan pada dua produk acuan. Rekaman komunitas belum ditinjau ahli.
+Sebanyak 55 produk memuat bahan pilihan, termasuk 53 tambahan dari halaman merek Indonesia.
+Rekaman komunitas dan bahan pilihan tambahan belum ditinjau ahli.
 Label yang berbeda ejaan, tidak terpetakan atau tidak lengkap dapat mengubah hasil.
 
-Pada pemasangan awal Rona 3.0 ada 0 aturan diterbitkan untuk pasangan bahan nyata.
+Pada pemasangan awal Rona 3.1 ada 0 aturan diterbitkan untuk pasangan bahan nyata.
 Ekspor ini menghitung irisan dan kandidat tanpa membaca sesi, akun atau basis data pengguna.
 Jumlah kandidat tidak menyatakan interaksi, keamanan produk, tingkat risiko atau rekomendasi.
 Hasil dapat berbeda setelah katalog pribadi ditambah. Periksa kembali kemasan produk.
@@ -134,7 +136,7 @@ Lihat SUMBER_DAN_LISENSI.txt untuk atribusi serta berkas sumber di folder data d
 
 
 def credits():
-    return """Sumber dan lisensi ekspor Rona 3.0, 24 Desember 2026
+    return """Sumber dan lisensi ekspor Rona 3.1, 24 Desember 2026
 
 Ekspor memuat data kontributor Open Beauty Facts dan turunannya.
 https://world.openbeautyfacts.org/data
@@ -152,7 +154,9 @@ Nessa Green, Comparing Cosmetics By Ingredients, versi 1, 7 Maret 2023.
 https://www.kaggle.com/datasets/venessagreen/comparing-cosmetics-by-ingredients
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Sebanyak 30 produk acuan memiliki tautan sumber merek per baris produk.csv.
+Sebanyak 30 produk acuan dan 53 produk tambahan memiliki tautan merek per baris produk.csv.
+Rona mencatat nama faktual bahan pilihan dari halaman Somethinc, Avoskin, Wardah dan Kahf.
+Hak atas halaman web, logo dan gambar merek tetap pada pihak terkait.
 Tabel bahan.csv mencantumkan sumber identitas dan alias. Detail ada di data/ingredients.json.
 Penggunaan nama merek hanya untuk identifikasi. Hak pihak lain tetap berlaku.
 Rona memilih istilah dari sumber, merapikan spasi dan kapitalisasi untuk pencocokan, lalu membentuk

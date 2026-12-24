@@ -9,6 +9,20 @@
 .scan-stage:has(canvas:not([hidden]),video:not([hidden])){background:#24202e;border-style:solid}
 .scan-stage canvas,.scan-stage video{display:block;max-height:302px;max-width:100%;height:auto;min-width:0;object-fit:contain}
 .scan-stage canvas.scan-select{touch-action:none;cursor:crosshair}
+.scan-stage{position:relative;isolation:isolate}
+.scanning .scan-stage:after,.scan-stage:has(video:not([hidden])):after,.batch-meter:after{content:"";position:absolute;left:4%;width:92%;height:3px;border-radius:4px;background:linear-gradient(90deg,transparent,#88f5d4 13%,white 50%,#88f5d4 87%,transparent);box-shadow:0 0 13px 2px #74f7cea8;top:8%;animation:rona-sweep 1.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes rona-sweep{to{top:91%}}
+.scan-right .scan-review{display:flex;align-items:flex-start;gap:9px;background:var(--tint);border-radius:12px;color:var(--ink);line-height:1.4;font-size:13px;font-weight:500;padding:12px;margin:12px 0 0;cursor:pointer}
+.scan-dialog .scan-review input{width:17px;height:17px;flex:none;accent-color:var(--purple);margin:1px 0}
+#scan-other,.batch-other{font-size:13px;color:var(--muted);margin-top:10px}
+#scan-other summary,.batch-other summary{cursor:pointer;font-weight:600;color:var(--purple)}
+#scan-variant,.batch-other p{max-height:145px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;margin:8px 0;padding:10px;background:var(--paper);border-radius:10px}
+.batch-meter{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;height:116px;border-radius:14px;background:#24202e;margin-top:14px}
+.batch-meter canvas{max-width:100%;max-height:116px;object-fit:contain}
+.batch-progress{width:100%;height:8px;display:block;margin-top:12px;accent-color:var(--purple)}
+@media(prefers-reduced-motion:reduce){
+ .scanning .scan-stage:after,.scan-stage:has(video:not([hidden])):after,.batch-meter:after{animation:none;top:auto;bottom:5px;box-shadow:none}
+}
 #scan-guide{display:grid;justify-items:center;gap:7px;padding:20px;text-align:center}
 #scan-guide svg{color:var(--purple);stroke-width:1.4;margin-bottom:5px}
 .scan-line{gap:10px;margin-top:10px;align-items:center}

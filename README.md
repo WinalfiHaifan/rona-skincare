@@ -1,10 +1,10 @@
-# Rona 3.0
+# Rona 3.1
 
 **[Coba Rona langsung di peramban](https://rona-skincare-lab-3.opalescenteave2048.chatgpt.site)** · [Kode QR demo](docs/qr-rona.png)
 
 Tanpa instalasi dan tanpa akun. Dari beranda, pilih **Analisis kombinasi** untuk melihat dua produk contoh, lalu pilih garis pada peta hasil. Coba juga menu **Produk** untuk memilih produk sendiri.
 
-Demo publik menyimpan catatan dan foto di peramban yang digunakan. Gunakan data contoh saat presentasi, terutama di perangkat bersama. Fitur akun, sinkronisasi, panel staf dan evaluasi tersedia pada instalasi lokal.
+Rona terbuka untuk tamu. Catatan tersimpan di peramban sampai pemilik profil memilih mengunggah salinan terenkripsi. Gunakan data contoh di perangkat bersama. Untuk memakai akun, buka [Profil](https://rona-skincare-lab-3.opalescenteave2048.chatgpt.site/#profil) dan masuk lewat ChatGPT. Baca [panduan teknis edisi online](docs/teknis-31.md) untuk memahami batas layanan, penyiapan server, persetujuan, ekspor data, dan uji lokal.
 
 Rona membantu pengguna dewasa membandingkan bahan dari dua hingga lima produk perawatan wajah. Aplikasi menampilkan asal tiap bahan, sesi pemakaian, nama yang berulang, dan cakupan pemeriksaan. Hasil tidak menentukan keamanan pribadi, diagnosis, dosis, atau terapi.
 
@@ -23,7 +23,7 @@ Untuk melihat alur tanpa memasang aplikasi, buka video di atas atau unduh melalu
 | [Data dan metode](data/SOURCES.md) | Asal komposisi, batas penggunaan, atribusi, lisensi data dan foto |
 | [Pengujian](tests) | Kasus PHP dan peramban untuk mesin, akun, pemindai dan fitur personal |
 
-Katalog awal berisi 2.041 produk. Dari jumlah itu, 106 memiliki keterangan pasar Indonesia. Glosarium pencarian mencakup 5.000 nama. Analisis kombinasi menggunakan 80 identitas bahan dan 20 alias. Belum ada aturan klinis yang diterbitkan. Indeks registrasi bersumber dari arsip sekunder. Periksa kembali di [Cek BPOM](https://cekbpom.pom.go.id/produk-kosmetika/).
+Katalog awal berisi 2.094 produk. Dari jumlah itu, 159 memiliki keterangan pasar Indonesia. Glosarium pencarian mencakup 5.000 nama. Analisis kombinasi menggunakan 80 identitas bahan dan 20 alias. Belum ada aturan klinis yang diterbitkan. Indeks registrasi bersumber dari arsip sekunder. Periksa kembali di [Cek BPOM](https://cekbpom.pom.go.id/produk-kosmetika/).
 
 <details>
 <summary>Pratinjau perbandingan produk dan tampilan ponsel</summary>
@@ -131,7 +131,7 @@ Buka [Rona latihan](http://127.0.0.1:18752/) pada profil peramban tersendiri. Bi
 | Menelusuri registrasi | Gunakan [Cek BPOM](http://127.0.0.1:8751/#bpom), lalu cocokkan nomor, produk dan pendaftar pada [portal resmi BPOM](https://cekbpom.pom.go.id/produk-kosmetika/). Indeks lokal memakai salinan data dan tidak menetapkan status izin hari ini. |
 | Bertanya tentang aplikasi | [Tanya Rona](http://127.0.0.1:8751/#asisten) menerima nama bahan, kode, atau pertanyaan tentang fitur. Coba “Apa arti bahan berulang?” Jawaban diambil dari panduan dan katalog. Pertanyaan di luar cakupan dapat ditolak. |
 
-**Pemindaian perlu diperiksa.** Tesseract.js memakai model Indonesia dan Inggris lokal. ZXing membaca kode. Pemrosesan gambar berlangsung di perangkat. Pengguna memilih sendiri setiap saran koreksi. Dalam uji empat foto label, 18 dari 47 nama acuan muncul pada teks awal dan 30 setelah area dipilih. Satu foto menghasilkan lebih sedikit nama setelah dipotong. Hasil ini mengukur cakupan nama pada empat foto. Akurasi semua kamera atau kemasan masih perlu diuji.
+**Pemindaian perlu diperiksa.** Tesseract.js memakai model Indonesia dan Inggris lokal. ZXing membaca kode. Pemrosesan gambar berlangsung di perangkat. Pengguna memilih sendiri setiap saran koreksi. Pada 12 foto uji, 107 dari 171 nama acuan ditemukan pada gambar utuh dan 129 setelah pemotongan manual. Dua foto menghasilkan lebih sedikit nama sesudah dipotong. Cakupan nama acuan tidak menghitung istilah tambahan yang salah. Periksa teks sebelum digunakan.
 
 ## Menafsirkan hasil
 
@@ -162,10 +162,10 @@ Angka berikut merujuk pada data bawaan tanggal 24 Desember 2026, sebelum penamba
 
 | Kelompok | Cakupan |
 | --- | --- |
-| Katalog komposisi | 2.041 produk, 690 nama merek setelah penyamaan huruf, 106 mencantumkan pasar Indonesia. Sebanyak 57.558 kemunculan istilah tercatat. |
+| Katalog komposisi | 2.094 produk, 690 nama merek setelah penyamaan huruf, 159 mencantumkan pasar Indonesia. Sebanyak 57.700 kemunculan istilah tercatat. |
 | Acuan TA | 30 produk dari 8 merek. Sebanyak 28 daftar mencakup seluruh istilah pada halaman bahan dan 2 entri Somethinc memuat bahan pilihan. |
-| Komunitas | 1.224 produk Open Beauty Facts, 82 dari sampel Rama Yuda dan 705 dari data Nessa Green. Tersedia 1.224 kode GTIN, 520 gambar depan lokal dan 819 tautan foto label. |
-| Katalog analisis | 80 ID bahan dan 20 padanan eksplisit, cocok dengan 10.093 kemunculan istilah. |
+| Data tambahan | 53 daftar bahan pilihan dari merek Indonesia, 1.224 produk Open Beauty Facts, 82 dari sampel Rama Yuda dan 705 dari data Nessa Green. Tersedia 1.224 kode GTIN, 820 gambar depan lokal dan 819 tautan foto label. |
+| Katalog analisis | 80 ID bahan dan 20 padanan eksplisit, cocok dengan 10.378 kemunculan istilah. |
 | Glosarium INCI | 5.000 nama dan 2.228 istilah alternatif untuk penelusuran. Sebanyak 49.041 istilah cocok dengan nama baku kamus. Cakupan glosarium beririsan dengan katalog analisis. |
 | Indeks registrasi | 19.202 nomor berbeda dari 5.428 nama merek pada arsip sekunder. Entri tanpa komposisi ini dikecualikan dari analisis. |
 
@@ -173,7 +173,7 @@ Nama bahan disusun menurut abjad. Urutan tidak menunjukkan konsentrasi. Formula 
 
 [Acuan TA](http://127.0.0.1:8751/#pasangan) memeriksa 435 pasangan dari 30 produk dengan sesi kosong. Ada 247 pasangan yang memiliki sedikitnya satu ID bahan sama. Pencocokan teks seluruh label memberi 318 pasangan yang memuat nama sama, termasuk istilah di luar katalog.
 
-[Semua pasangan](http://127.0.0.1:8751/#jelajah) menghitung irisan ID secara lokal. Katalog bawaan menghasilkan 2.081.820 pasangan, terdiri atas 1.728.915 dengan pengulangan dan 352.905 tanpa pengulangan. Terdapat 48.051.372 kemunculan kandidat bahan berbeda. Unduhan CSV dibagi hingga 100.000 baris per bagian, sehingga katalog penuh memiliki 21 bagian. Pilih **Analisis** pada satu pasangan untuk menjalankan pemeriksaan kondisi aturan.
+[Semua pasangan](http://127.0.0.1:8751/#jelajah) menghitung irisan ID secara lokal. Katalog bawaan menghasilkan 2.191.371 pasangan, terdiri atas 1.817.143 dengan pengulangan dan 374.228 tanpa pengulangan. Terdapat 50.822.723 kemunculan kandidat bahan berbeda. Unduhan CSV dibagi hingga 100.000 baris per bagian, sehingga katalog penuh memiliki 22 bagian. Pilih **Analisis** pada satu pasangan untuk menjalankan pemeriksaan kondisi aturan.
 
 ## Staf dan penelaahan materi
 
@@ -208,6 +208,8 @@ Sinkronisasi manual akun pengunjung dapat mengunggah atau mengunduh salinan tere
 | [Data bawaan](data/SOURCES.md) | Produk acuan dan tambahan, kamus serta indeks registrasi di berkas terpisah. `GET /api/products` juga memuat produk yang dikelola staf. `GET /api/product-pairs` khusus untuk pasangan acuan. |
 
 ## Reproduksi pengujian
+
+Untuk layanan online gunakan Node.js 24 dan perintah `node tests/online.mjs`. Uji ini berjalan dalam memori dengan identitas buatan. Jalur uji antarmuka terdapat dalam [panduan teknis](docs/teknis-31.md).
 
 Semua perintah berikut dijalankan dari folder `skincare` di PowerShell. Gunakan instalasi uji yang bersih dengan data bawaan dan tanpa aturan publik. Data tambahan atau perubahan status aturan dapat mengubah hasil. Jangan gunakan basis data berisi akun pengguna untuk uji tulis. Simpan log atau gambar uji hanya dari data buatan dan contoh berlisensi.
 
@@ -259,16 +261,16 @@ node .\tests\benchmark.cjs .\storage\qa\benchmark.json
 
 Tanya Rona memakai klasifikasi satu tetangga terdekat berbobot TF-IDF dan kemiripan kosinus untuk panduan, serta pencarian nama dan alias untuk katalog. Kode terakhir memakai ambang cakupan kata 40% dan skor 0,34. Hasil internal 10/12, 11/12, lalu 12/12 berasal dari pengulangan pertanyaan yang sama selama pengembangan. Kode terkini mereproduksi konfigurasi terakhir. Pengukuran tersebut belum menguji generalisasi terhadap pertanyaan pengguna baru.
 
-### Empat foto label nyata
+### Dua belas foto label nyata
 
-Pada paket lengkap, folder `Bukti Uji` berada sejajar dengan `skincare`. Foto label ada di dalam `Bukti Uji\ocr-src`. Jalankan server utama sebelum menguji. Pertahankan nama berkas JPG sesuai GTIN lengkap termasuk angka nol di depan.
+Pada paket lengkap, folder `Bukti Uji` berada sejajar dengan `skincare`. Foto label ada di dalam `Bukti Uji\ocr\labels`. Jalankan server utama sebelum menguji. Pertahankan nama berkas JPG sesuai GTIN lengkap termasuk angka nol di depan.
 
 ```powershell
 New-Item -ItemType Directory -Force -Path '.\storage\qa\ocr' | Out-Null
-node .\tests\real-ocr.cjs '..\Bukti Uji\ocr-src' '.\storage\qa\ocr'
+node .\tests\real-ocr31.cjs '.\storage\qa\ocr'
 ```
 
-Lihat `real-ocr.json` untuk membandingkan transkripsi, teks awal, teks hasil pemotongan, serta jumlah nama lengkap yang ditemukan. Koordinat pemotongan dan daftar pembanding tersimpan di [skrip OCR](tests/real-ocr.cjs). Foto berasal dari kontributor Open Beauty Facts dengan lisensi CC BY-SA 3.0. Kredit serta tautan foto tersedia pada `source.txt` di folder masukan paket.
+Lihat `real-ocr.json` untuk membandingkan transkripsi, teks awal, teks hasil pemotongan, serta jumlah nama lengkap yang ditemukan. Koordinat pemotongan dan daftar pembanding tersimpan di [skrip OCR](tests/real-ocr31.cjs). Foto berasal dari kontributor Open Beauty Facts dengan lisensi CC BY-SA 3.0. Kredit serta tautan foto tersedia pada [daftar sumber](tests/real-ocr-sources.json).
 
 ### Modul pribadi di server latihan
 
@@ -304,10 +306,10 @@ Untuk menguji fitur personal edisi statis melalui Playwright, gunakan server lat
 
 ## Memeriksa ekspor seluruh pasangan
 
-Arsip `Pasangan_Rona_3.zip` memuat tiga CSV pasangan, tabel pencarian produk dan bahan serta sumber. Impor kolom ID sebagai teks di Excel. Gunakan perintah berikut dari direktori `skincare` untuk memeriksa seluruh baris dari paket.
+Arsip `Pasangan_Rona_31.zip` memuat tiga CSV pasangan, tabel pencarian produk dan bahan serta sumber. Impor kolom ID sebagai teks di Excel. Gunakan perintah berikut dari direktori `skincare` untuk memeriksa seluruh baris dari paket.
 
 ```powershell
-python .\tools\export_pairs.py --check --output '..\Pasangan_Rona_3.zip'
+python .\tools\export_pairs.py --check --output '..\Pasangan_Rona_31.zip'
 ```
 
 Untuk membuat ulang ekspor tanpa menimpa berkas asli, hilangkan `--check` dan ganti tujuan dengan nama ZIP baru. Statistik bergantung pada data bawaan. Dua produk yang memiliki bahan sama belum tentu menimbulkan interaksi.

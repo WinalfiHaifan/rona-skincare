@@ -383,6 +383,12 @@ def glossary3(cache, core, ext):
 
 
 SNAPSHOT = '2026-12-24'
+INDONESIA = DATA / 'id-label-facts.json'
+ID_SITES = {'Wardah': 'www.wardahbeauty.com/id/product/skincare/',
+            'Avoskin': 'www.avoskinbeauty.com/product/',
+            'Kahf': 'www.kahfeveryday.com/product/',
+            'Somethinc': 'www.somethinc.com/id/product/detail/'}
+ID_SOURCE = 'Pilihan bahan dari halaman merek Indonesia'
 SELECTION = DATA / 'obf-selection.tsv.gz'
 OBF_DIGEST = 'e2679e89a8bee5b60a2ad24b2df5b5998b93fed2743f0e4c6a4c1b0da9b302d7'
 COSING_DIGEST = '2e6dbe7a49555fa00fd90856283f5d90b6404c8a951c0bcc4ed5d313d1d5647a'
@@ -857,8 +863,27 @@ def source_files(cache):
     ensure(eu_digest(resolve_terms(cache / 'eu.html')) == EU_DIGEST, 'Entri EUR-Lex tidak sesuai.')
 
 
+def brand_observations():
+    """Replay a limited set of individual facts, without republishing brand pages."""
+    result = []
+    for row in read_json(INDONESIA):
+        item = dict(row)
+        brand = item['brand']
+        ensure(item['url'].startswith('https://' + ID_SITES[brand]), 'Periksa merek dan URL asli.')
+        item['slug'] = 'id-label-' + digest(item['url'].encode('utf8'))[:14]
+        item['ingredients'] = sorted(set(row['ingredients']), key=str.casefold)
+        item.update(reviewed=False, market='Indonesia', scope='highlights', source=ID_SOURCE,
+                    checked=SNAPSHOT, barcode='', size='', image='', ingredientImage='')
+        result.append(item)
+    return result
+
+
 def validate_products(core, rows):
-    ensure(len(rows) == 2011, 'Jumlah produk komunitas berubah.')
+    additions = brand_observations()
+    ensure(rows[2011:] == additions and len(rows) == 2011 + len(additions), 'Periksa data tambahan Indonesia.')
+    ensure(len({p['url'] for p in additions}) == len(additions), 'Duplikasi URL Indonesia.')
+    ensure(not ({normalize_form(p) for p in core + rows[:2011]} & {normalize_form(p) for p in additions}),
+           'Kemungkinan produk ganda.')
     brands = {p['brand'].casefold() for p in rows}
     ensure(len(brands) >= 500 and len({p['slug'] for p in core + rows}) == len(core + rows), 'Periksa merek dan slug.')
     active = {p['name'].upper() for p in read_json(DATA / 'ingredients.json')}
@@ -868,6 +893,9 @@ def validate_products(core, rows):
         code = p['barcode']
         terms = {v.upper() for v in p['ingredients']}
         ensure(6 <= len(terms) == len(p['ingredients']) <= 90 and terms.intersection(active), 'Komposisi: ' + p['slug'])
+        if p['source'] == ID_SOURCE:
+            ensure(6 <= len(terms) <= 12 and p['scope'] == 'highlights', 'Periksa fakta bahan pilihan.')
+            continue
         ensure(p['checked'] == SNAPSHOT and p['reviewed'] is False and p['scope'] == 'full', 'Status komunitas.')
         if p['source'] != 'Open Beauty Facts':
             ensure(not code and not p['image'] and not p['ingredientImage'] and (p['url'] == CC_LABEL or
@@ -991,8 +1019,8 @@ def main():
         parser.error('--refresh-evidence harus dijalankan terpisah')
     if args.check and args.photos:
         parser.error('--check tidak dipakai bersama --photos')
-    if not 0 <= args.photos <= 520:
-        parser.error('--photos harus 0 sampai 520')
+    if not 0 <= args.photos <= 1162:
+        parser.error('--photos harus 0 sampai 1162')
     if not (args.check or args.rebuild or args.photos or args.refresh_evidence):
         args.check = True
     products_path = DATA / 'extended-products.json'
@@ -1017,6 +1045,7 @@ def main():
         rows = combine3(core, legacy, indonesia, new_obf, comparisons)
         registry = registry_records(archives / 'reg.zip')
         items = glossary3(args.cache, core, rows)
+        rows.extend(brand_observations())
     else:
         rows = read_json(products_path)
         items = read_json(glossary_path)
@@ -1029,7 +1058,7 @@ def main():
         for p in rows:
             p.pop('localImage', None)
         validate_products(core, rows)
-        photos(rows[:520], ASSETS, args.photos)
+        photos([p for p in rows if p['image']], ASSETS, args.photos)
     if args.rebuild or args.photos:
         for p in rows:
             p.pop('localImage', None)
@@ -1043,6 +1072,8 @@ def main():
             'exportLastModifiedUtc': '2026-12-24T01:24:13Z',
             'exportSha256': OBF_DIGEST, 'uncompressedSelectionSha256': SELECTION_DIGEST,
             'extraObfUncompressedSha256': MORE_DIGEST,
+            'indonesiaHighlights': {'records':len(rows[2011:]), 'sha256': digest(INDONESIA.read_bytes()),
+                                    'brands':dict(Counter(p['brand'] for p in rows[2011:]))},
             'kaggle': [{'file': n, 'url': u, 'sha256': d, 'version': v, 'license': 'CC0'} for n,u,d,v in ARCHIVES],
             'cosing': COSING, 'cosingSha256': COSING_DIGEST,
             'eu': EC, 'normalizedEuTermsSha256': EU_DIGEST,

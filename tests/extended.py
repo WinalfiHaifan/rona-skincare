@@ -12,7 +12,7 @@ dictionary=read('glossary.json')
 lookup={norm(k):item['id'] for item in read('ingredients.json') for k in [item['name']]+item['aliases']}
 ids=[{lookup[norm(t)] for t in p['ingredients'] if norm(t) in lookup} for p in products]
 assert all(1<=len(s)<=30 for s in ids)
-assert len(products)==len({p['slug'] for p in products})==2041
+assert len(products)==len({p['slug'] for p in products})==2094
 assert len({norm(i['name']) for i in dictionary})==5000
 assert sum(len(i['aliases']) for i in dictionary)==2228
 pairs=shared=candidates=0
@@ -21,7 +21,7 @@ for l,r in combinations(ids,2):
     overlap=len(l & r)
     shared+=int(overlap>0)
     candidates+=len(l)*len(r)-overlap
-assert pairs==2081820
+assert pairs==2191371
 if len(sys.argv)>1:
     names={i['id']:i['name'] for i in read('ingredients.json')}
     def safe(name):

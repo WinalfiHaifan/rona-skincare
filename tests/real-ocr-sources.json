@@ -1,0 +1,74 @@
+[
+  {
+    "gtin": "5410091614041",
+    "image": "https://images.openbeautyfacts.org/images/products/541/009/161/4041/ingredients_fr.6.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/5410091614041",
+    "sha256": "ead7071043a5a96f555abe61ab5dc1ba4f35667ee71969be3102bafecd2ea4f8"
+  },
+  {
+    "gtin": "0062600621757",
+    "image": "https://images.openbeautyfacts.org/images/products/006/260/062/1757/ingredients_en.8.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/0062600621757",
+    "sha256": "8419065bfc7581356ace453b2e56b51e40dd5e43ae0130dc8d05d71d12eda45c"
+  },
+  {
+    "gtin": "3222472192787",
+    "image": "https://images.openbeautyfacts.org/images/products/322/247/219/2787/ingredients_fr.6.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/3222472192787",
+    "sha256": "2b8388248710271ae46a0de651c314df958121cd28aa558165af5f059a51aef2"
+  },
+  {
+    "gtin": "3250390320807",
+    "image": "https://images.openbeautyfacts.org/images/products/325/039/032/0807/ingredients_fr.6.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/3250390320807",
+    "sha256": "1dd2e91b1177f63e4d391a8e37d2686f7da57fa6283235ad4a3fb71788351308"
+  },
+  {
+    "gtin": "3596710332571",
+    "image": "https://images.openbeautyfacts.org/images/products/359/671/033/2571/ingredients_fr.8.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/3596710332571",
+    "sha256": "87ed86d16d24af3c2a3ab82a7974d45bbc318e4e1ccf674b530c45e855e76f3a"
+  },
+  {
+    "gtin": "3257984523521",
+    "image": "https://images.openbeautyfacts.org/images/products/325/798/452/3521/ingredients_fr.6.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/3257984523521",
+    "sha256": "78c2271c8fea04b08c60aeca20919cf2d01618349bcef44b42375fccde138f84"
+  },
+  {
+    "gtin": "3560070890637",
+    "image": "https://images.openbeautyfacts.org/images/products/356/007/089/0637/ingredients_fr.6.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/3560070890637",
+    "sha256": "9c17a0462d0706fd152f5c182ad8b61f55551d53dd3b11053bf1c9ef09571438"
+  },
+  {
+    "gtin": "3770028605385",
+    "image": "https://images.openbeautyfacts.org/images/products/377/002/860/5385/ingredients_fr.5.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/3770028605385",
+    "sha256": "07ef25ae38b970e7ae673d98fda0f6ffa2bfbe755b9adc7099aeb059d96687fc"
+  },
+  {
+    "gtin": "4066447215458",
+    "image": "https://images.openbeautyfacts.org/images/products/406/644/721/5458/ingredients_de.15.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/4066447215458",
+    "sha256": "af2037162a24a03e00bfdb70f36f5a3c9509eea570e6b3c5bba2d1d06b7fc2dd"
+  },
+  {
+    "gtin": "4066447934434",
+    "image": "https://images.openbeautyfacts.org/images/products/406/644/793/4434/ingredients_de.5.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/4066447934434",
+    "sha256": "d9bf9b8a964168678cfb76a369c21a64e00b326a139e946c149a14739f395abb"
+  },
+  {
+    "gtin": "4066447985474",
+    "image": "https://images.openbeautyfacts.org/images/products/406/644/798/5474/ingredients_en.5.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/4066447985474",
+    "sha256": "93642464bd6908ae97582a9ce31398d73bcbd5de3f29ea2b25585e60a9b22cdb"
+  },
+  {
+    "gtin": "8683608064227",
+    "image": "https://images.openbeautyfacts.org/images/products/868/360/806/4227/ingredients_tr.25.full.jpg",
+    "source": "https://world.openbeautyfacts.org/product/8683608064227",
+    "sha256": "1a2f6d85100df6db16b2674ea6b7e557411dbc6fdc150c764ffd6018fb99f1b2"
+  }
+]

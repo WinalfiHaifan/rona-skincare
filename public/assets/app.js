@@ -11,7 +11,7 @@ function nav(){
     $('#nav').innerHTML=[['analisis','Beranda','house'],['produk','Produk','package'],['katalog','Bahan','book-open'],['rutinitas','Rutinitas','calendar-days'],['jurnal','Jurnal','notebook-pen'],['arsip','Arsip','bookmark']]
         .map(([id,label,ico])=>`<a href="#${id}" ${(active==='hasil'?'analisis':active)===id?'aria-current="page"':''}>${icon(ico,18)}${label}</a>`).join('')
     const dark=document.documentElement.dataset.theme==='dark'
-    $('#account').innerHTML=`<button data-act="theme" class="square" title="Ganti tema" aria-label="Tema ${dark?'terang':'gelap'}">${icon(dark?'sun':'moon',19)}</button><a class="btn secondary" href="#profil">${icon('user-round',17)}${esc(state.member?.name?.split(' ')[0]||'Profil')}</a>${state.user?'<a class="square" href="#staf" aria-label="Panel staf">'+icon('shield-check')+'</a>':''}`
+    $('#account').innerHTML=`<button class="square language" type="button" data-language aria-label="${document.documentElement.lang==='en'?'Bahasa Indonesia':'English'}" title="${document.documentElement.lang==='en'?'Bahasa Indonesia':'English'}">${document.documentElement.lang==='en'?'ID':'EN'}</button><button data-act="theme" class="square" title="Ganti tema" aria-label="Tema ${dark?'terang':'gelap'}">${icon(dark?'sun':'moon',19)}</button><a class="btn secondary" href="#profil">${icon('user-round',17)}${esc(state.member?.name?.split(' ')[0]||'Profil')}</a>${state.user?'<a class="square" href="#staf" aria-label="Panel staf">'+icon('shield-check')+'</a>':''}`
 }
 async function refresh(){
     const [catalog,products]=await Promise.all([api('/catalog'),api('/products')])

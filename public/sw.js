@@ -1,6 +1,6 @@
 // No private data, API, HTML shell with active session or photos in Cache Storage.
-const name='rona-static-3.0.0'
-const saved=['/assets/mark.svg','/assets/icon-192.png','/assets/icon-512.png','/assets/rona.png',
+const name='rona-static-3.1.2'
+const saved=['/assets/upgrade.css','/assets/mark.svg','/assets/icon-192.png','/assets/icon-512.png','/assets/rona.png',
     '/assets/dm-sans-latin-wght-normal.woff2','/assets/fraunces-latin-wght-normal.woff2','/assets/fraunces-latin-wght-italic.woff2']
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(saved)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rona-static-')&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))

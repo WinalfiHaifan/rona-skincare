@@ -1,4 +1,4 @@
-import {root,esc,icon,art,state,toast,dialog,close,api,sessions,reference} from './ui.js'
+import {root,esc,icon,art,state,toast,dialog,close,api,sessions,reference,read} from './ui.js'
 import {productCard,norm,scopeText,parseLabel} from './mapping.js'
 import {field,tools,check,option,save,profile,activities,cards,allProducts,favoriteIds,favoriteButton,modal,today} from './personal-data.js'
 
@@ -30,6 +30,14 @@ function dictionary(){
     return {resolve,index,matches}
 }
 const termsOf=c=>[...(c.label?.ingredients||[]),...(c.entries||[]).map(e=>e.name).filter(Boolean)]
+export function priceMatcher(){
+    const dict=dictionary(),p=profile(),chosen=p.quiz?.categories||[]
+    return product=>{
+        const names=dict.index(product.ingredients||termsOf(product))
+        const wanted=dict.matches(p.prefer||[],names),flagged=dict.matches(p.avoid||[],names)
+        return {wanted,flagged,categoryMatch:chosen.includes(product.category)}
+    }
+}
 export function preferenceFields(p){
     return `<div class="two">
     ${field('Bahan yang kamu cari',`<textarea name="prefer" maxlength="700" rows="2" placeholder="Contoh, Glycerin">${esc(p.prefer?.join(', '))}</textarea>`)}
@@ -173,7 +181,8 @@ function rankProducts(p){
     }).sort((a,b)=>b.wanted.length-a.wanted.length||Number(b.categoryMatch)-Number(a.categoryMatch)||b.quality-a.quality||
         (a.product.brand+a.product.name).localeCompare(b.product.brand+b.product.name,'id'))
 }
-function resultCard({product:p,wanted,flagged,categoryMatch,scope}){
+const priceText=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n)
+function resultCard({product:p,wanted,flagged,categoryMatch,scope,cost}){
     return `<article class="ps-match">
         <div class="row">${art(p.category)}<div class="flex"><small>${esc(p.brand)} · ${esc(p.category)}</small>
         <strong>${esc(p.name)}</strong></div>${favoriteButton(p.slug,p.name)}</div>
@@ -182,6 +191,8 @@ function resultCard({product:p,wanted,flagged,categoryMatch,scope}){
         ${wanted.length?`<div>${icon('scan-search',16)} Dicari · ${esc(wanted.join(', '))}</div>`:''}
         ${categoryMatch?`<div>${icon('list-checks',16)} Kategori pilihan · ${esc(p.category)}</div>`:''}
         <small>${esc(scopeText(scope))} · ${p.ingredients.length} nama</small></div>
+        <div class="row between u-price-action">${cost?`<b>${priceText(cost)} / 30 hari</b>`:'<small>Belum ada harga</small>'}
+        <button class="link" type="button" data-smart-price="${esc(p.slug)}">${icon('pencil',14)} ${cost?'Ubah harga':'Catat harga'}</button></div>
         <div class="row between">${tools('smart-check','Cek label','scan-text',p.slug,'link')}
         ${tools('smart-plan','Susun rutin','list-plus',p.slug,'link')}</div>
     </article>`
@@ -190,6 +201,8 @@ export function renderSmart(){
     const p=profile(),chosen=p.quiz?.categories||[],avoid=p.avoid||[],prefer=p.prefer||[]
     const rows=rankProducts(p),active=chosen.length||prefer.length
     const flags=rows.filter(r=>r.flagged.length)
+    const costs=()=>read('budget',{limit:0,items:[]})
+    const data=costs()
     root.innerHTML=`<section class="ps ps-smart">
     <div class="page-title row between"><div><h1>Pilihan untukmu</h1><p>Telusuri produk sesuai preferensimu dan periksa label sebelum menyusun jadwal.</p></div>
     ${tools('smart-quiz',p.quiz?'Ulangi kuis':'Mulai kuis','sparkles','','btn')}</div>
@@ -218,6 +231,13 @@ export function renderSmart(){
     <div class="row ps-tabs"><button class="btn secondary" aria-pressed="true" data-filter="match">${active?'Sesuai pilihan':'Semua produk'}</button>
     ${avoid.length?`<button class="btn secondary" aria-pressed="false" data-filter="attention">${icon('flag',16)} Perhatian (${flags.length})</button>`:''}
     <label class="ps-check"><input type="checkbox" id="ps-full"> Daftar lengkap dari merek</label></div>
+    <div class="u-price-filters">
+        ${field('Biaya per produk untuk 30 hari',`<select id="ps-cost">
+        <option value="any">Semua produk</option><option value="listed">Harga tercatat · termurah dulu</option>
+        <option value="within">Dalam batas anggaran</option></select>`)}
+        <div><a href="#anggaran" class="link">${icon('wallet',16)} Atur anggaran</a>
+        <small>${data.limit?priceText(data.limit)+' / 30 hari':'Batas belum diatur'}</small></div>
+    </div>
     <small>${active?'Pencocokan preferensi tidak menjamin keamanan atau manfaat.':'Isi kuis untuk mendapatkan rekomendasi pribadi.'} Periksa kembali formula pada kemasan, terutama data komunitas atau sebagian.</small>
     </section>
     <div class="ps-matches" id="ps-results"></div>
@@ -227,16 +247,32 @@ export function renderSmart(){
     let limit=8,marked=false
     function filter(){
         const q=norm(find('search').value),category=find('category').value,full=find('full').checked
+        const filterCost=find('cost').value,budget=costs(),pricing=new Map(budget.items.map(i=>[i.id,30*i.price/i.days]))
+        for(const row of rows)row.cost=pricing.get(row.product.slug)
         const shown=(marked?flags:rows).filter(r=>(marked||(!r.flagged.length&&r.included))&&(!full||r.scope==='full')&&
-            (!category||category===r.product.category)&&norm(r.product.brand+' '+r.product.name).includes(q))
+            (!category||category===r.product.category)&&norm(r.product.brand+' '+r.product.name).includes(q)&&
+            (filterCost==='any'||(r.cost&&(filterCost==='listed'||r.cost<=budget.limit))))
+        if(filterCost!=='any')shown.sort((a,b)=>a.cost-b.cost)
         find('results-count').textContent=shown.length.toLocaleString('id-ID')+' produk'
-        find('results').innerHTML=shown.slice(0,limit).map(resultCard).join('')||'<div class="ps-note">Tidak ada yang memenuhi filter. Coba ubah kata pencarian atau preferensi kuis.</div>'
+        find('results').innerHTML=shown.slice(0,limit).map(resultCard).join('')||
+            (filterCost==='any'?'<div class="ps-note">Tidak ada yang memenuhi filter. Coba ubah kata pencarian atau preferensi kuis.</div>':
+            `<div class="ps-note">${filterCost==='within'&&!budget.limit?'Tentukan batas anggaran terlebih dahulu.':'Belum ada produk dengan harga tercatat yang memenuhi filter.'}
+            <br><a class="link" href="#anggaran">Atur batas dan harga</a></div>`)
         find('more').hidden=shown.length<=limit
     }
     const reset=()=>{limit=8;filter()}
     find('search').oninput=reset
     find('category').onchange=reset
     find('full').onchange=reset
+    find('cost').onchange=reset
+    find('results').onclick=async e=>{
+        const button=e.target.closest('[data-smart-price]')
+        if(!button)return
+        try{
+            const {pricing}=await import('./shop.js')
+            if(button.isConnected)pricing(button.dataset.smartPrice,filter)
+        }catch{toast('Formulir harga belum dapat dimuat.')}
+    }
     find('more').onclick=()=>{limit+=8;filter()}
     const tabs=root.querySelectorAll('[data-filter]')
     tabs.forEach(button=>button.onclick=()=>{

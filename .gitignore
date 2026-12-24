@@ -10,6 +10,7 @@
 *.sqlite
 *.sqlite3
 *.sql
+!/online/migration.sql
 *.cnf
 *.key
 *.pem

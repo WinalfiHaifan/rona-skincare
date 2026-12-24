@@ -7,6 +7,16 @@
     "exportSha256": "e2679e89a8bee5b60a2ad24b2df5b5998b93fed2743f0e4c6a4c1b0da9b302d7",
     "uncompressedSelectionSha256": "a0232e94a530a214bd60f828ad83937f318a0159ce9a7ea29b6b0d051e09095d",
     "extraObfUncompressedSha256": "5b019e5bc6d42522c514550b9fee4892fc39bc9c7c958ce2229f66ab07c70ddd",
+    "indonesiaHighlights": {
+      "records": 53,
+      "sha256": "99f868eaac2ca61b44131dd2a8bdac97df9e7267bec468796be1964e60c6518a",
+      "brands": {
+        "Wardah": 9,
+        "Somethinc": 23,
+        "Avoskin": 12,
+        "Kahf": 9
+      }
+    },
     "kaggle": [
       {
         "file": "reg.zip",
@@ -36,17 +46,17 @@
     "normalizedEuTermsSha256": "9ff6ec495ffc88ef9aadbab71a26e036d02a78e8c6b72e0a2ac727eec004ff21"
   },
   "community": {
-    "records": 2011,
-    "uniqueBrandLabelsCasefolded": 686,
+    "records": 2064,
+    "uniqueBrandLabelsCasefolded": 688,
     "categories": {
-      "Eksfolian": 75,
+      "Eksfolian": 77,
       "Krim mata": 145,
-      "Masker": 281,
-      "Pelembap": 429,
-      "Pembersih wajah": 592,
-      "Serum": 255,
-      "Tabir surya": 133,
-      "Toner": 101
+      "Masker": 285,
+      "Pelembap": 437,
+      "Pembersih wajah": 601,
+      "Serum": 272,
+      "Tabir surya": 139,
+      "Toner": 108
     },
     "checkedGtins": 1224,
     "gtinLengthCounts": {
@@ -58,16 +68,17 @@
     "sources": {
       "Open Beauty Facts": 1224,
       "Rama Yuda · Indonesian Skincare Sample Dataset v4": 82,
-      "Nessa Green · Comparing Cosmetics By Ingredients v1": 705
+      "Nessa Green · Comparing Cosmetics By Ingredients v1": 705,
+      "Pilihan bahan dari halaman merek Indonesia": 53
     },
-    "recordedIndonesia": 85,
+    "recordedIndonesia": 138,
     "standardSizes": 758,
-    "labelTerms": 57093,
+    "labelTerms": 57700,
     "minimumLabelTerms": 6,
     "maximumLabelTerms": 79,
     "frontAndLabelUrlPairs": 810,
-    "localFrontJpegs": 520,
-    "sha256OfLocalPhotoIndex": "9dcee286b68c269d073fe374e9525b05dd06d1b13e66a6d2183f52344be123d7"
+    "localFrontJpegs": 820,
+    "sha256OfLocalPhotoIndex": "c4dbdd49212f3e858918b7b6c8cf669ea116a407a3550bd19b9e8a1288a182d6"
   },
   "indonesiaIndex": {
     "recordsWithoutComposition": 19202,
@@ -87,24 +98,24 @@
     "limits": "Arsip sekunder, bukan pemeriksaan izin edar langsung. Cek ulang nomor di portal BPOM."
   },
   "combined": {
-    "records": 2041,
-    "uniqueSlugs": 2041,
-    "uniqueNormalizedBrandAndName": 2041,
+    "records": 2094,
+    "uniqueSlugs": 2094,
+    "uniqueNormalizedBrandAndName": 2094,
     "uniqueBrandLabelsCasefolded": 690,
     "uniqueNormalizedBrandLabels": 683,
     "sourceScope": {
       "full": 2039,
-      "highlights": 2
+      "highlights": 55
     },
-    "recordedIndonesia": 106,
+    "recordedIndonesia": 159,
     "coreNamesAppearingVerbatim": 80,
     "coreNamesMissing": [],
-    "termsMatchingActiveNamesOrAliases": 10093,
+    "termsMatchingActiveNamesOrAliases": 10378,
     "withoutCoreName": [],
     "withoutCoreNameOrAlias": [],
     "frontPhotoUrls": 1162,
     "ingredientPhotoUrls": 819,
-    "uniqueNormalizedTermSets": 2033,
+    "uniqueNormalizedTermSets": 2086,
     "sharedNormalizedTermSets": [
       [
         "obf-3596710332571",
@@ -162,13 +173,13 @@
       "Pewarna": 154
     },
     "entriesWithCas": 4090,
-    "entriesMatchingCoreOrCommunityLabels": 3051,
-    "coreAndCommunityTerms": 57558,
-    "termsMatchingByName": 49041
+    "entriesMatchingCoreOrCommunityLabels": 3055,
+    "coreAndCommunityTerms": 58165,
+    "termsMatchingByName": 49648
   },
   "limits": "Pemeriksaan struktur dan sumber data. Isi label, identitas bahan dan fungsi belum ditinjau ahli.",
   "jsonSha256": {
-    "extended-products.json": "0eaee17d3de580cd57b4562de7e6b30ce65a20a80a4130489d62f4673bbec4cd",
+    "extended-products.json": "dfce7083b356aeaf537c592cec9bb9ec038b3851997462385cff3b70ddf8f531",
     "glossary.json": "aa636d726ca2b183962d204c8dbd4b83f818919b1b010d2fc03a9f0260026ec3",
     "indonesia-index.json": "fed6b240979f089ae74e2da230552b95e1ad8729aaae9a14963fdb7074679a65"
   }

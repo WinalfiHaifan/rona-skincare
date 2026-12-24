@@ -1,6 +1,7 @@
 import {$,state,root,esc,icon,api,dialog,toast,close,persist,read,sessions,art} from './ui.js'
 import {productCard,sharedLabelTerms,norm} from './mapping.js'
 import {analyze} from './results.js'
+import {priceMatcher} from './personal-smart.js'
 
 const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n)
 const label=p=>p.brand+' '+p.name
@@ -26,7 +27,7 @@ function pick(mode){
     }
     $('#spot-search',box).oninput=fill;fill()
 }
-function pricing(id){
+export function pricing(id,after=redraw){
     const p=lookup(id),current=item(id)
     if(!p)return toast('Produk tidak tersedia lagi.')
     const size=(p.size||'').match(/([\d.,]+)\s*(ml|g)\b/i)
@@ -41,9 +42,9 @@ function pricing(id){
         const d=Object.fromEntries(new FormData(form))
         if(!num(d.price,1e8)||!num(d.days,3650)||(d.size&&!num(d.size,1e5)))return
         const data=stored()
-        data.items=[...data.items.filter(x=>x.id!==id),{id,price:+d.price,days:+d.days,size:d.size?+d.size:null,unit:d.unit}]
+        data.items=[...data.items.filter(x=>x.id!==id),{id,price:+d.price,days:+d.days,size:d.size?+d.size:null,unit:d.unit,active:current?.active!==false}]
         if(!persist('budget',data))return
-        close();redraw()
+        close();after()
     }
 }
 function compare(){
@@ -70,17 +71,67 @@ function compare(){
     ${pairings.length?`<section class="panel"><h2>Kesamaan komposisi</h2><p>Bandingkan harga satuan dengan satuan yang sama. Persamaan bahan tidak menunjukkan kesetaraan fungsi atau kadar.</p>${pairings.join('')}</section>`:''}
     <a href="#anggaran" class="link">Lihat anggaran 30 hari</a></div>`
 }
+// With one item per category, picking the cheapest in each category and then
+// sorting the representatives by cost maximizes the number of categories.
+function proposal(data,onlyChosen){
+    const match=priceMatcher(),personal=read('cards',[]),eligible=[],flagged=[],unknown=[]
+    const focus=read('profile',{}).quiz?.categories||[]
+    for(const x of data.items){
+        const p=bySlug(x.id)||personal.find(c=>c.id===x.id)
+        if(!p){unknown.push(x.id);continue}
+        const {wanted,flagged:hit,categoryMatch}=match(p)
+        const row={id:x.id,name:p.brand?label(p):p.name,category:p.category,cost:monthly(x),wanted,hit,categoryMatch}
+        if(focus.length&&onlyChosen&&!categoryMatch)continue
+        if(hit.length){flagged.push(row);continue}
+        if(!Number.isFinite(row.cost)||row.cost<=0||!(p.ingredients||p.entries)?.length){unknown.push(x.id);continue}
+        eligible.push(row)
+    }
+    eligible.sort((a,b)=>a.cost-b.cost||Number(b.categoryMatch)-Number(a.categoryMatch)||b.wanted.length-a.wanted.length||a.name.localeCompare(b.name,'id'))
+    const picks=[],included=new Set()
+    let sum=0
+    for(const row of eligible){
+        if(included.has(row.category)||sum+row.cost>data.limit+1e-7)continue
+        picks.push(row)
+        included.add(row.category)
+        sum+=row.cost
+    }
+    return {picks,sum,flagged,unknown,focus}
+}
+function pricePlan(data,onlyChosen){
+    const {picks,sum,flagged,unknown,focus}=proposal(data,onlyChosen)
+    return `<div class="row between"><h2>${icon('sparkles',21)} Pilihan sesuai anggaran</h2>
+    ${focus.length?`<label class="ps-check"><input type="checkbox" id="u-preferred" ${onlyChosen?'checked':''}> Kategori kuis saja</label>`:''}</div>
+    <p class="muted">Simulasi dari harga yang kamu catat. Rona memilih satu produk termurah per kategori untuk 30 hari, lalu memasukkan sebanyak mungkin kategori hingga batas tercapai.</p>
+    ${focus.length&&onlyChosen?`<small>Kategori pilihan · ${esc(focus.join(', '))}</small>`:''}
+    ${picks.length?`<div class="u-proposed-list">${picks.map(p=>`<article class="row">
+      ${thumb(lookup(p.id))}
+      <div class="flex"><small>${esc(p.category)}${p.categoryMatch?' · Pilihan kuis':''}</small><strong>${esc(p.name)}</strong>
+      ${p.wanted.length?`<small>Dicari · ${esc(p.wanted.join(', '))}</small>`:''}</div><strong>${rupiah(p.cost)}</strong></article>`).join('')}</div>
+      <div class="row between u-proposed-total"><div><strong>${rupiah(sum)} / 30 hari</strong>
+        <small>${picks.length} kategori · Sisa ${rupiah(Math.max(0,data.limit-sum))}</small></div>
+        ${button('apply-plan','Gunakan pilihan ini','','check','btn')}</div>
+        <small>Harga lainnya tetap tersimpan sebagai alternatif. Jadwal tidak berubah.</small>`:
+      `<div class="ps-note">${!data.limit?'Tentukan batas biaya di atas untuk melihat simulasi.':!data.items.length?'Catat harga dan lama pemakaian produk pertamamu.':'Belum ada pilihan yang memenuhi kriteria. Coba ubah batas atau tambahkan harga lain.'}</div>`}
+    ${flagged.length?`<details class="u-omitted"><summary>${flagged.length} produk dikecualikan karena daftar perhatian</summary>
+      ${flagged.map(p=>`<p>${esc(p.name)} · ${esc(p.hit.join(', '))}</p>`).join('')}</details>`:''}
+    ${unknown.length?`<small>${unknown.length} produk tidak dapat diperiksa.</small>`:''}
+    <small>Bandingkan kembali dengan kemasan. Biaya terendah tidak menjamin kecocokan, keamanan, atau kesetaraan produk.</small>`
+}
 function budget(){
-    const data=stored(),total=data.items.reduce((a,i)=>a+monthly(i),0),delta=data.limit-total
+    const data=stored(),total=data.items.filter(x=>x.active!==false).reduce((a,i)=>a+monthly(i),0),delta=data.limit-total
     root.innerHTML=`<div class="page-title row between"><div><a href="#analisis">Beranda</a><h1>Anggaran perawatan</h1><p>Harga kemasan × 30 dibagi jumlah hari pemakaian. Semua harga berasal dari catatanmu.</p></div>
         ${button('newprice','Catat produk','','plus','btn')}</div>
         <div class="stack"><section class="panel v3-budget"><div><div class="eyebrow">Perkiraan untuk 30 hari</div><h2>${rupiah(total)}</h2>
         ${data.limit?`<progress max="${data.limit}" value="${Math.min(total,data.limit)}"></progress><p>${delta>=0?'Sisa anggaran':'Melebihi anggaran'} <b>${rupiah(Math.abs(delta))}</b></p>`:'<p>Tentukan batas anggaran untuk melihat sisa biaya.</p>'}</div>
         <form class="stack" id="limit"><label class="field">Batas anggaran (Rp)<input type="number" min="0" max="1000000000" required name="amount" value="${data.limit||''}" placeholder="Contoh 250000"></label><button class="btn secondary">Simpan batas</button></form></section>
-        <section class="panel"><h2>Rincian biaya</h2>${data.items.sort((a,b)=>monthly(b)-monthly(a)).map(x=>{
+        <section class="panel u-budget-plan" id="u-budget-plan">${pricePlan(data,false)}</section>
+        <section class="panel"><div class="row between"><h2>Rincian biaya</h2>
+        ${data.items.some(x=>x.active===false)?button('use-all','Hitung semua','','rotate-ccw'):''}</div>
+        <small>Centang untuk memasukkan produk ke perkiraan biaya.</small>${data.items.sort((a,b)=>monthly(b)-monthly(a)).map(x=>{
             const p=lookup(x.id)
-            return `<div class="item row">${p?thumb(p):''}<div class="flex"><b>${esc(p?label(p):'Produk tidak tersedia')}</b><small>${rupiah(x.price)} · ${x.days} hari per kemasan</small>
-            <progress aria-label="Porsi biaya" max="${total}" value="${monthly(x)}"></progress></div><div><strong>${rupiah(monthly(x))}</strong><small>per 30 hari</small></div>
+            return `<div class="item row u-cost-item"><input type="checkbox" aria-label="Hitung ${esc(p?label(p):'produk')}" data-cost-id="${esc(x.id)}" ${x.active!==false?'checked':''}>
+            ${p?thumb(p):''}<div class="flex"><b>${esc(p?label(p):'Produk tidak tersedia')}</b><small>${rupiah(x.price)} · ${x.days} hari per kemasan</small>
+            ${x.active!==false?`<progress aria-label="Porsi biaya" max="${total}" value="${monthly(x)}"></progress>`:'<small>Alternatif · Tidak dihitung</small>'}</div><div><strong>${rupiah(monthly(x))}</strong><small>per 30 hari</small></div>
             <div class="row">${p?button('price','Ubah',x.id,'pencil'):''}${button('remove-price','Hapus',x.id,'trash-2')}</div></div>`
         }).join('')||'<p>Catat harga produk pertama atau tambahkan harga dari halaman perbandingan.</p>'}</section>
         <a class="link" href="#banding">Bandingkan harga dan komposisi</a></div>`
@@ -89,6 +140,17 @@ function budget(){
         current.limit=Number(e.target.elements.amount.value)
         if(persist('budget',current))budget()
     }
+    $('#u-budget-plan').onchange=e=>{
+        if(e.target.id==='u-preferred')$('#u-budget-plan').innerHTML=pricePlan(stored(),e.target.checked)
+    }
+    root.querySelectorAll('[data-cost-id]').forEach(input=>input.onchange=()=>{
+        const current=stored(),x=current.items.find(x=>x.id===input.dataset.costId)
+        if(!x)return budget()
+        x.active=input.checked
+        if(!persist('budget',current)){input.checked=!input.checked;return}
+        budget()
+        Array.from(root.querySelectorAll('[data-cost-id]')).find(el=>el.dataset.costId===x.id)?.focus({preventScroll:true})
+    })
 }
 let indexCache
 async function registry(id){
@@ -122,6 +184,18 @@ document.addEventListener('click',async e=>{
     const {shop:act,id}=b.dataset
     try{
         if(act==='price')return pricing(id)
+        if(act==='apply-plan'||act==='use-all'){
+            const data=stored(),plan=proposal(data,$('#u-preferred')?.checked)
+            if(act==='apply-plan'&&!plan.picks.length)return budget()
+            const selected=new Set(plan.picks.map(p=>p.id))
+            for(const x of data.items)x.active=act==='use-all'||selected.has(x.id)
+            if(persist('budget',data)){
+                budget()
+                $('.v3-budget').scrollIntoView({block:'center'})
+                toast('Perkiraan biaya diperbarui.')
+            }
+            return
+        }
         if(act==='choose'||act==='newprice')return pick(act==='choose'?'compare':'budget')
         if(act==='remove-price'){
             const current=stored()
