@@ -1,5 +1,11 @@
 # Rona 3.0
 
+**[Coba Rona langsung di peramban](https://rona-skincare-lab-3.opalescenteave2048.chatgpt.site)** · [Kode QR demo](docs/qr-rona.png)
+
+Tanpa instalasi dan tanpa akun. Dari beranda, pilih **Analisis kombinasi** untuk melihat dua produk contoh, lalu pilih garis pada peta hasil. Coba juga menu **Produk** untuk memilih produk sendiri.
+
+Demo publik menyimpan catatan dan foto di peramban yang digunakan. Gunakan data contoh saat presentasi, terutama di perangkat bersama. Fitur akun, sinkronisasi, panel staf dan evaluasi tersedia pada instalasi lokal.
+
 Rona membantu pengguna dewasa membandingkan bahan dari dua hingga lima produk perawatan wajah. Aplikasi menampilkan asal tiap bahan, sesi pemakaian, nama yang berulang, dan cakupan pemeriksaan. Hasil tidak menentukan keamanan pribadi, diagnosis, dosis, atau terapi.
 
 ![Beranda Rona dengan alat untuk memindai label, membandingkan produk, dan melihat anggaran](docs/beranda.png)

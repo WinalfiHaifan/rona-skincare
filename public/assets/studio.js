@@ -14,7 +14,7 @@ export function toolsNav(page){
     if(state.guestOnly&&!$('#edition')){
         const div=document.createElement('div')
         div.id='edition'
-        div.textContent='Edisi daring pribadi · Data tersimpan di peramban ini. Akun, sinkronisasi dan panel staf tersedia di aplikasi lokal.'
+        div.textContent='Mode tamu · Tanpa akun. Catatan dan foto hanya tersimpan di peramban ini.'
         $('header').append(div)
     }
 }
