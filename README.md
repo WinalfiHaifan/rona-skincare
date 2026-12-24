@@ -162,11 +162,11 @@ Angka berikut merujuk pada data bawaan tanggal 24 Desember 2026, sebelum penamba
 
 | Kelompok | Cakupan |
 | --- | --- |
-| Katalog komposisi | 2.094 produk, 690 nama merek setelah penyamaan huruf, 159 mencantumkan pasar Indonesia. Sebanyak 57.700 kemunculan istilah tercatat. |
+| Katalog komposisi | 2.094 produk, 690 nama merek setelah penyamaan huruf, 159 mencantumkan pasar Indonesia. Sebanyak 58.165 kemunculan istilah tercatat. |
 | Acuan TA | 30 produk dari 8 merek. Sebanyak 28 daftar mencakup seluruh istilah pada halaman bahan dan 2 entri Somethinc memuat bahan pilihan. |
 | Data tambahan | 53 daftar bahan pilihan dari merek Indonesia, 1.224 produk Open Beauty Facts, 82 dari sampel Rama Yuda dan 705 dari data Nessa Green. Tersedia 1.224 kode GTIN, 820 gambar depan lokal dan 819 tautan foto label. |
 | Katalog analisis | 80 ID bahan dan 20 padanan eksplisit, cocok dengan 10.378 kemunculan istilah. |
-| Glosarium INCI | 5.000 nama dan 2.228 istilah alternatif untuk penelusuran. Sebanyak 49.041 istilah cocok dengan nama baku kamus. Cakupan glosarium beririsan dengan katalog analisis. |
+| Glosarium INCI | 5.000 nama dan 2.228 istilah alternatif untuk penelusuran. Sebanyak 49.648 istilah cocok dengan nama baku kamus. Cakupan glosarium beririsan dengan katalog analisis. |
 | Indeks registrasi | 19.202 nomor berbeda dari 5.428 nama merek pada arsip sekunder. Entri tanpa komposisi ini dikecualikan dari analisis. |
 
 Nama bahan disusun menurut abjad. Urutan tidak menunjukkan konsentrasi. Formula bisa berbeda menurut varian, wilayah dan waktu. Halaman sumber serta foto eksternal memerlukan internet.
