@@ -1,0 +1,1156 @@
+[
+  {
+    "id": 1,
+    "name": "Retinol",
+    "aliases": [
+      "All-trans-retinol"
+    ],
+    "active": true,
+    "source": {
+      "authors": "National Center for Biotechnology Information",
+      "publisher": "PubChem",
+      "title": "Retinol (CID 445354)",
+      "year": null,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/all-trans-retinol",
+      "doi": ""
+    }
+  },
+  {
+    "id": 2,
+    "name": "Niacinamide",
+    "aliases": [
+      "Nikotinamida",
+      "Niasinamida",
+      "Nicotinamide"
+    ],
+    "active": true,
+    "source": {
+      "authors": "Kementerian Kesehatan RI",
+      "publisher": "Kementerian Kesehatan RI",
+      "title": "Farmakope Indonesia Edisi V, hlm. 946 (Nikotinamida) dan PubChem CID 936 (Nicotinamide)",
+      "year": 2014,
+      "url": "https://standarobat.pom.go.id/sisobat/storage/standard/Farmakope%20Indonesia%20Edisi%20V.pdf#page=994",
+      "doi": ""
+    }
+  },
+  {
+    "id": 3,
+    "name": "Salicylic Acid",
+    "aliases": [
+      "Asam Salisilat"
+    ],
+    "active": true,
+    "source": {
+      "authors": "Kementerian Kesehatan RI",
+      "publisher": "Kementerian Kesehatan RI",
+      "title": "Farmakope Indonesia Edisi VI — Asam Salisilat, hlm. 193",
+      "year": 2020,
+      "url": "https://standarobat.pom.go.id/sisobat/storage/standard/Farmakope%20Indonesia%20Ed%20VI%202020.pdf#page=214",
+      "doi": ""
+    }
+  },
+  {
+    "id": 4,
+    "name": "Glycolic Acid",
+    "aliases": [
+      "Asam Glikolat"
+    ],
+    "active": true,
+    "source": {
+      "authors": "A. Hadyana Pudjaatmaka, Dedi Fardiaz, Agus Taufiq",
+      "publisher": "Departemen Pendidikan dan Kebudayaan",
+      "title": "Kamus Kimia, Kimia Pangan, hlm. 14",
+      "year": 1993,
+      "url": "https://repositori.kemendikdasmen.go.id/2924/1/kamus%20kimia%20-%20kimia%20pangan.pdf#page=22",
+      "doi": ""
+    }
+  },
+  {
+    "id": 5,
+    "name": "Ascorbic Acid",
+    "aliases": [
+      "Asam Askorbat",
+      "L-Asam Askorbat",
+      "L-Ascorbic Acid"
+    ],
+    "active": true,
+    "source": {
+      "authors": "Kementerian Kesehatan RI",
+      "publisher": "Kementerian Kesehatan RI",
+      "title": "Farmakope Indonesia Edisi VI — Asam Askorbat, hlm. 175 (PubChem CID 54670067)",
+      "year": 2020,
+      "url": "https://standarobat.pom.go.id/sisobat/storage/standard/Farmakope%20Indonesia%20Ed%20VI%202020.pdf#page=196",
+      "doi": ""
+    }
+  },
+  {
+    "id": 6,
+    "name": "Hyaluronic Acid",
+    "aliases": [
+      "Asam Hialuronat"
+    ],
+    "active": true,
+    "source": {
+      "authors": "A. Hadyana Pudjaatmaka, Dedi Fardiaz, Agus Taufiq",
+      "publisher": "Departemen Pendidikan dan Kebudayaan",
+      "title": "Kamus Kimia, Kimia Pangan, hlm. 14",
+      "year": 1993,
+      "url": "https://repositori.kemendikdasmen.go.id/2924/1/kamus%20kimia%20-%20kimia%20pangan.pdf#page=22",
+      "doi": ""
+    }
+  },
+  {
+    "id": 7,
+    "name": "Sodium Hyaluronate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Sodium Hyaluronate (26651)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 8,
+    "name": "Lactic Acid",
+    "aliases": [
+      "Asam Laktat"
+    ],
+    "active": true,
+    "source": {
+      "authors": "A. Hadyana Pudjaatmaka, Dedi Fardiaz, Agus Taufiq",
+      "publisher": "Departemen Pendidikan dan Kebudayaan",
+      "title": "Kamus Kimia, Kimia Pangan, hlm. 16",
+      "year": 1993,
+      "url": "https://repositori.kemendikdasmen.go.id/2924/1/kamus%20kimia%20-%20kimia%20pangan.pdf#page=24",
+      "doi": ""
+    }
+  },
+  {
+    "id": 9,
+    "name": "Azelaic Acid",
+    "aliases": [
+      "Asam Azelat"
+    ],
+    "active": true,
+    "source": {
+      "authors": "Z. Masyithah, M. P. Sihombing, L. V. Br. Tohang",
+      "publisher": "Jurnal Teknik Kimia USU 6(3)",
+      "title": "Optimasi sintesis asam azelat dari asam oleat dan hidrogen peroksida menggunakan katalis asam tungstat",
+      "year": 2017,
+      "url": "https://garuda.kemdiktisaintek.go.id/documents/detail/2805983",
+      "doi": ""
+    }
+  },
+  {
+    "id": 10,
+    "name": "Panthenol",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Panthenol (19012)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 11,
+    "name": "Glycerin",
+    "aliases": [
+      "Gliserin",
+      "Gliserol"
+    ],
+    "active": true,
+    "source": {
+      "authors": "Kementerian Kesehatan RI",
+      "publisher": "Kementerian Kesehatan RI",
+      "title": "Farmakope Indonesia Edisi VI — Gliserin, hlm. 680",
+      "year": 2020,
+      "url": "https://standarobat.pom.go.id/sisobat/storage/standard/Farmakope%20Indonesia%20Ed%20VI%202020.pdf#page=701",
+      "doi": ""
+    }
+  },
+  {
+    "id": 12,
+    "name": "Allantoin",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Allantoin (1346)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 13,
+    "name": "Squalane",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Squalane (27471)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 14,
+    "name": "Ceramide NP",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Ceramide NP (5773)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 15,
+    "name": "Zinc Oxide",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Zinc Oxide (30336)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 16,
+    "name": "Titanium Dioxide",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Titanium Dioxide (28903)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 17,
+    "name": "Tocopherol",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Tocopherol (28929)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 18,
+    "name": "Arbutin",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Arbutin (2176)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 19,
+    "name": "Alpha-Arbutin",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Alpha-Arbutin (1467)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 20,
+    "name": "Kojic Acid",
+    "aliases": [
+      "Asam Kojat"
+    ],
+    "active": true,
+    "source": {
+      "authors": "A. Hadyana Pudjaatmaka, Dedi Fardiaz, Agus Taufiq",
+      "publisher": "Departemen Pendidikan dan Kebudayaan",
+      "title": "Kamus Kimia, Kimia Pangan, hlm. 16",
+      "year": 1993,
+      "url": "https://repositori.kemendikdasmen.go.id/2924/1/kamus%20kimia%20-%20kimia%20pangan.pdf#page=24",
+      "doi": ""
+    }
+  },
+  {
+    "id": 21,
+    "name": "Mandelic Acid",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Mandelic Acid (15962)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 22,
+    "name": "Tranexamic Acid",
+    "aliases": [
+      "Asam Traneksamat"
+    ],
+    "active": true,
+    "source": {
+      "authors": "Kementerian Kesehatan RI",
+      "publisher": "Kementerian Kesehatan RI",
+      "title": "Farmakope Indonesia Edisi VI — Tablet Asam Traneksamat, hlm. 204",
+      "year": 2020,
+      "url": "https://standarobat.pom.go.id/sisobat/storage/standard/Farmakope%20Indonesia%20Ed%20VI%202020.pdf#page=225",
+      "doi": ""
+    }
+  },
+  {
+    "id": 23,
+    "name": "Retinal",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Retinal (24132)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 24,
+    "name": "Bakuchiol",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Bakuchiol (3003)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 25,
+    "name": "Caffeine",
+    "aliases": [
+      "Kafein",
+      "Kofein"
+    ],
+    "active": true,
+    "source": {
+      "authors": "Kementerian Kesehatan RI",
+      "publisher": "Kementerian Kesehatan RI",
+      "title": "Farmakope Indonesia Edisi VI — Parasetamol dan Kofein, hlm. 1365",
+      "year": 2020,
+      "url": "https://standarobat.pom.go.id/sisobat/storage/standard/Farmakope%20Indonesia%20Ed%20VI%202020.pdf#page=1386",
+      "doi": ""
+    }
+  },
+  {
+    "id": 26,
+    "name": "Urea",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Urea (29684)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 27,
+    "name": "Sodium Ascorbyl Phosphate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Sodium Ascorbyl Phosphate (26274)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 28,
+    "name": "Ascorbyl Glucoside",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Ascorbyl Glucoside (2423)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 29,
+    "name": "Tocopheryl Acetate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Tocopheryl Acetate (28932)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 30,
+    "name": "Ferulic Acid",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Ferulic Acid (10473)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 31,
+    "name": "Glutathione",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Glutathione (11048)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 32,
+    "name": "Beta-Glucan",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Beta-Glucan (3320)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 33,
+    "name": "Centella Asiatica Extract",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Centella Asiatica Extract (5725)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 34,
+    "name": "Madecassoside",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Madecassoside (15748)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 35,
+    "name": "Bisabolol",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Bisabolol (3508)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 36,
+    "name": "Retinyl Palmitate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Retinyl Palmitate (24153)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 37,
+    "name": "Citric Acid",
+    "aliases": [
+      "Asam Sitrat"
+    ],
+    "active": true,
+    "source": {
+      "authors": "A. Hadyana Pudjaatmaka, Dedi Fardiaz, Agus Taufiq",
+      "publisher": "Departemen Pendidikan dan Kebudayaan",
+      "title": "Kamus Kimia, Kimia Pangan, hlm. 22",
+      "year": 1993,
+      "url": "https://repositori.kemendikdasmen.go.id/2924/1/kamus%20kimia%20-%20kimia%20pangan.pdf#page=30",
+      "doi": ""
+    }
+  },
+  {
+    "id": 38,
+    "name": "Resveratrol",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Resveratrol (24115)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 39,
+    "name": "Zinc PCA",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Zinc PCA (30339)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 40,
+    "name": "Aloe Barbadensis Leaf Extract",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Aloe Barbadensis Leaf Extract (1443)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 41,
+    "name": "Gluconolactone",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Gluconolactone (11012)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 42,
+    "name": "Betaine",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Betaine (3325)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 43,
+    "name": "Adenosine",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Adenosine (1121)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 44,
+    "name": "Ubiquinone",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Ubiquinone (29598)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 45,
+    "name": "Ceramide AP",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Ceramide AP (5766)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 46,
+    "name": "Ceramide EOP",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Ceramide EOP (5769)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 47,
+    "name": "Copper Tripeptide-1",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Copper Tripeptide-1 (7399)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 48,
+    "name": "Acetyl Hexapeptide-8",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Acetyl Hexapeptide-8 (656)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 49,
+    "name": "Ectoin",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Ectoin (9723)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 50,
+    "name": "Squalene",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Squalene (27472)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 51,
+    "name": "Asiaticoside",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Asiaticoside (2444)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 52,
+    "name": "Asiatic Acid",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Asiatic Acid (2443)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 53,
+    "name": "Acetyl Glucosamine",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Acetyl Glucosamine (625)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 54,
+    "name": "Lactobionic Acid",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Lactobionic Acid (14767)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 55,
+    "name": "Dipotassium Glycyrrhizate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Dipotassium Glycyrrhizate (9225)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 56,
+    "name": "Hydrolyzed Hyaluronic Acid",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Hydrolyzed Hyaluronic Acid (12855)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 57,
+    "name": "Sodium PCA",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Sodium PCA (26898)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 58,
+    "name": "Sodium Ascorbate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Sodium Ascorbate (26271)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 59,
+    "name": "3-O-Ethyl Ascorbic Acid",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — 3-O-Ethyl Ascorbic Acid (299)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 60,
+    "name": "Tetrahexyldecyl Ascorbate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Tetrahexyldecyl Ascorbate (28556)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 61,
+    "name": "Calendula Officinalis Flower Extract",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Calendula Officinalis Flower Extract (5006)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 62,
+    "name": "Camellia Sinensis Leaf Extract",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Camellia Sinensis Leaf Extract (5137)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 63,
+    "name": "Malic Acid",
+    "aliases": [
+      "Asam Malat"
+    ],
+    "active": true,
+    "source": {
+      "authors": "A. Hadyana Pudjaatmaka, Dedi Fardiaz, Agus Taufiq",
+      "publisher": "Departemen Pendidikan dan Kebudayaan",
+      "title": "Kamus Kimia, Kimia Pangan, hlm. 18",
+      "year": 1993,
+      "url": "https://repositori.kemendikdasmen.go.id/2924/1/kamus%20kimia%20-%20kimia%20pangan.pdf#page=26",
+      "doi": ""
+    }
+  },
+  {
+    "id": 64,
+    "name": "Palmitoyl Tripeptide-1",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Palmitoyl Tripeptide-1 (18901)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 65,
+    "name": "Palmitoyl Tetrapeptide-7",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Palmitoyl Tetrapeptide-7 (18896)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 66,
+    "name": "Palmitoyl Pentapeptide-4",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Palmitoyl Pentapeptide-4 (18823)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 67,
+    "name": "Cholesterol",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Cholesterol (6243)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 68,
+    "name": "Magnesium Ascorbyl Phosphate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Magnesium Ascorbyl Phosphate (15762)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 69,
+    "name": "Dimethicone",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Dimethicone (8845)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 70,
+    "name": "Sodium Lactate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Sodium Lactate (26704)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 71,
+    "name": "Butyrospermum Parkii Butter",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Butyrospermum Parkii Butter (4214)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 72,
+    "name": "Hydrolyzed Collagen",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Hydrolyzed Collagen (12718)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 73,
+    "name": "Ethylhexyl Methoxycinnamate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Ethylhexyl Methoxycinnamate (10222)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 74,
+    "name": "Octocrylene",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Octocrylene (17797)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 75,
+    "name": "Homosalate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Homosalate (12107)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 76,
+    "name": "Butyl Methoxydibenzoylmethane",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Butyl Methoxydibenzoylmethane (4150)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 77,
+    "name": "Ethylhexyl Triazone",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Ethylhexyl Triazone (10240)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 78,
+    "name": "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Diethylamino Hydroxybenzoyl Hexyl Benzoate (8577)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 79,
+    "name": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine (3575)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  },
+  {
+    "id": 80,
+    "name": "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol",
+    "aliases": [],
+    "active": true,
+    "source": {
+      "authors": "European Commission",
+      "title": "Glossary of common ingredient names for use in the labelling of cosmetic products — Methylene Bis-Benzotriazolyl Tetramethylbutylphenol (16618)",
+      "publisher": "Official Journal of the European Union, L 2025/1175",
+      "year": 2025,
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "doi": ""
+    }
+  }
+]

@@ -1,0 +1,175 @@
+{
+  "snapshot": "2026-12-24",
+  "source": {
+    "openBeautyFacts": "https://static.openbeautyfacts.org/data/en.openbeautyfacts.org.products.csv.gz",
+    "exportRowsBeforeSelection": 84738,
+    "exportLastModifiedUtc": "2026-12-24T01:24:13Z",
+    "exportSha256": "e2679e89a8bee5b60a2ad24b2df5b5998b93fed2743f0e4c6a4c1b0da9b302d7",
+    "uncompressedSelectionSha256": "a0232e94a530a214bd60f828ad83937f318a0159ce9a7ea29b6b0d051e09095d",
+    "extraObfUncompressedSha256": "5b019e5bc6d42522c514550b9fee4892fc39bc9c7c958ce2229f66ab07c70ddd",
+    "kaggle": [
+      {
+        "file": "reg.zip",
+        "url": "https://www.kaggle.com/datasets/israhabibi/bpom-indonesia-product-registry",
+        "sha256": "3b1ce961cb9f01a4b0bcd585e6ee6ebe9ba1c1ab0171570c3e8dacb12fcab902",
+        "version": 1,
+        "license": "CC0"
+      },
+      {
+        "file": "indo.zip",
+        "url": "https://www.kaggle.com/datasets/rama87/indonesian-skincare-sample-dataset",
+        "sha256": "feb890132f9ba85521cb610c8d019f5adbc16b2230c6129d04edda2d5efba518",
+        "version": 4,
+        "license": "CC0"
+      },
+      {
+        "file": "cc0.zip",
+        "url": "https://www.kaggle.com/datasets/venessagreen/comparing-cosmetics-by-ingredients",
+        "sha256": "7519c182ad3e1e81f072bf6b703bfa9efbf3ee587e4ffbcbb71c6efdf80a8f6f",
+        "version": 1,
+        "license": "CC0"
+      }
+    ],
+    "cosing": "https://raw.githubusercontent.com/openfoodfacts/openbeautyfacts/7497cea8a8a90687d2e5175e9ecb46b7ca75a60b/cosing/COSING_Ingredients-Fragrance.Inventory_v2.csv",
+    "cosingSha256": "2e6dbe7a49555fa00fd90856283f5d90b6404c8a951c0bcc4ed5d313d1d5647a",
+    "eu": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025D1175",
+    "normalizedEuTermsSha256": "9ff6ec495ffc88ef9aadbab71a26e036d02a78e8c6b72e0a2ac727eec004ff21"
+  },
+  "community": {
+    "records": 2011,
+    "uniqueBrandLabelsCasefolded": 686,
+    "categories": {
+      "Eksfolian": 75,
+      "Krim mata": 145,
+      "Masker": 281,
+      "Pelembap": 429,
+      "Pembersih wajah": 592,
+      "Serum": 255,
+      "Tabir surya": 133,
+      "Toner": 101
+    },
+    "checkedGtins": 1224,
+    "gtinLengthCounts": {
+      "13": 1199,
+      "14": 1,
+      "8": 24
+    },
+    "checkedPhotoUrlGtins": 1981,
+    "sources": {
+      "Open Beauty Facts": 1224,
+      "Rama Yuda · Indonesian Skincare Sample Dataset v4": 82,
+      "Nessa Green · Comparing Cosmetics By Ingredients v1": 705
+    },
+    "recordedIndonesia": 85,
+    "standardSizes": 758,
+    "labelTerms": 57093,
+    "minimumLabelTerms": 6,
+    "maximumLabelTerms": 79,
+    "frontAndLabelUrlPairs": 810,
+    "localFrontJpegs": 520,
+    "sha256OfLocalPhotoIndex": "9dcee286b68c269d073fe374e9525b05dd06d1b13e66a6d2183f52344be123d7"
+  },
+  "indonesiaIndex": {
+    "recordsWithoutComposition": 19202,
+    "uniqueBrandLabelsCasefolded": 5428,
+    "categories": {
+      "Eksfolian": 321,
+      "Krim mata": 174,
+      "Masker": 946,
+      "Pelembap": 4764,
+      "Pembersih wajah": 4073,
+      "Serum": 4222,
+      "Tabir surya": 2512,
+      "Toner": 2190
+    },
+    "excludedFromPairAnalysis": true,
+    "officialVerification": "https://cekbpom.pom.go.id/produk-kosmetika/",
+    "limits": "Arsip sekunder, bukan pemeriksaan izin edar langsung. Cek ulang nomor di portal BPOM."
+  },
+  "combined": {
+    "records": 2041,
+    "uniqueSlugs": 2041,
+    "uniqueNormalizedBrandAndName": 2041,
+    "uniqueBrandLabelsCasefolded": 690,
+    "uniqueNormalizedBrandLabels": 683,
+    "sourceScope": {
+      "full": 2039,
+      "highlights": 2
+    },
+    "recordedIndonesia": 106,
+    "coreNamesAppearingVerbatim": 80,
+    "coreNamesMissing": [],
+    "termsMatchingActiveNamesOrAliases": 10093,
+    "withoutCoreName": [],
+    "withoutCoreNameOrAlias": [],
+    "frontPhotoUrls": 1162,
+    "ingredientPhotoUrls": 819,
+    "uniqueNormalizedTermSets": 2033,
+    "sharedNormalizedTermSets": [
+      [
+        "obf-3596710332571",
+        "obf-3245678599723"
+      ],
+      [
+        "obf-4335619124745",
+        "obf-4061463860934"
+      ],
+      [
+        "obf-3600542586085",
+        "obf-3600542586108"
+      ],
+      [
+        "obf-3600522365884",
+        "obf-3600541358508"
+      ],
+      [
+        "obf-3337875923873",
+        "obf-6941594584207"
+      ],
+      [
+        "obf-8906118414215",
+        "obf-8904430208680"
+      ],
+      [
+        "obf-3600541729476",
+        "obf-3600541729711"
+      ],
+      [
+        "obf-3595890243547",
+        "obf-3595895323916"
+      ]
+    ]
+  },
+  "glossary": {
+    "records": 5000,
+    "includesCore": 80,
+    "distinctAliases": 2228,
+    "entriesWithAliases": 2099,
+    "aliasFields": {
+      "Chem/IUPAC": 1883,
+      "INN": 178,
+      "Ph. Eur.": 167
+    },
+    "categories": {
+      "Antioksidan": 212,
+      "Aroma": 370,
+      "Pelembap": 955,
+      "Pembersih": 256,
+      "Pendukung formula": 1328,
+      "Pengawet": 106,
+      "Pengondisi kulit": 1594,
+      "Perlindungan UV": 25,
+      "Pewarna": 154
+    },
+    "entriesWithCas": 4090,
+    "entriesMatchingCoreOrCommunityLabels": 3051,
+    "coreAndCommunityTerms": 57558,
+    "termsMatchingByName": 49041
+  },
+  "limits": "Pemeriksaan struktur dan sumber data. Isi label, identitas bahan dan fungsi belum ditinjau ahli.",
+  "jsonSha256": {
+    "extended-products.json": "0eaee17d3de580cd57b4562de7e6b30ce65a20a80a4130489d62f4673bbec4cd",
+    "glossary.json": "aa636d726ca2b183962d204c8dbd4b83f818919b1b010d2fc03a9f0260026ec3",
+    "indonesia-index.json": "fed6b240979f089ae74e2da230552b95e1ad8729aaae9a14963fdb7074679a65"
+  }
+}

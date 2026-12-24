@@ -1,0 +1,11 @@
+{
+    "name": "winalfi/rona",
+    "description": "Analisis kombinasi bahan aktif antarproduk perawatan wajah",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "ext-pdo": "*",
+        "laravel/framework": "^12.0"
+    },
+    "config": { "sort-packages": true, "allow-plugins": false }
+}

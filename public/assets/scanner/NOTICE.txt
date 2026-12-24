@@ -1,0 +1,26 @@
+Pustaka untuk pemindaian lokal Rona
+
+Tesseract.js 7.0.0
+https://github.com/naptha/tesseract.js
+Distribusi tesseract.min.js dan worker.min.js menggunakan Apache-2.0.
+Lihat Tesseract-LICENSE.txt dan dua berkas *.min.js.LICENSE.txt.
+
+Tesseract.js-core 7.0.0
+https://github.com/naptha/tesseract.js-core
+Tiga inti LSTM WebAssembly untuk prosesor biasa, SIMD, dan Relaxed SIMD.
+Lihat Core-LICENSE.txt.
+
+Paket @tesseract.js-data/eng dan @tesseract.js-data/ind 1.0.0
+https://github.com/naptha/tessdata
+Model dari direktori 4.0.0_best_int untuk Inggris dan Indonesia.
+Lisensi pembungkus npm MIT. Model Tesseract dapat dirujuk di
+https://github.com/tesseract-ocr/tessdata_best dan berlisensi Apache-2.0.
+Salinan Apache-2.0 tersedia di Core-LICENSE.txt.
+
+@zxing/library 0.23.0
+https://github.com/zxing-js/library
+Distribusi UMD index.min.js disimpan dengan nama zxing.min.js.
+Lihat ZXing-LICENSE.txt.
+
+Kode penghubung decode.js merupakan bagian dari Rona. Foto diproses di
+peramban dan tidak perlu dikirim ke penyedia pustaka.

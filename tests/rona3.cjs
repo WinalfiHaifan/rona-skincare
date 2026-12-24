@@ -1,0 +1,112 @@
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict')
+const base=process.env.RONA_URL||'http://127.0.0.1:8751/'
+const dir=process.argv[2]||path.resolve(__dirname,'../storage/qa3')
+fs.mkdirSync(dir,{recursive:true})
+const checks=[],errors=[]
+const ok=s=>{checks.push(s);console.log('OK',s)}
+;(async()=>{
+const b=await chromium.launch({channel:'chrome'})
+const p=await b.newPage({viewport:{width:1366,height:920},reducedMotion:'reduce'})
+const el=s=>p.locator(s).first()
+const click=s=>el(s).click()
+const wait=s=>el(s).waitFor()
+const go=async(h,s)=>{await p.goto(base+'#'+h);await wait(s)}
+const shot=async name=>{
+    await p.evaluate(()=>document.fonts.ready)
+    await p.waitForSelector('#notice.show',{state:'detached'})
+    assert(await p.evaluate(()=>innerWidth>=document.documentElement.scrollWidth),name+' terlalu lebar')
+    await p.screenshot({path:path.join(dir,name+'.png'),animations:'disabled'})
+}
+p.setDefaultTimeout(25000)
+p.on('pageerror',e=>{errors.push(e.message);console.error(e)})
+p.on('console',m=>{if(m.type()==='error'&&/content security policy/i.test(m.text()))console.log('CSP',m.text().slice(0,110))})
+try{
+    await go('analisis','.hero')
+    await shot('home')
+    await click('.v3-menu summary')
+    await click('.v3-menu [href="#banding"]')
+    await click('[data-shop=example]')
+    assert.equal(await p.locator('.v3-compare section').count(),2)
+    ok('R-01 Navigasi alat dan dua produk acuan')
+    for(const [i,price,days,size] of [[0,90000,60,125],[1,125000,45,30]]){
+        await p.locator('[data-shop=price]').nth(i).click()
+        for(const [key,value] of Object.entries({price,days,size}))await el('#price [name='+key+']').fill(String(value))
+        await click('#price button')
+    }
+    assert.match(await el('.price-line').innerText(),/720/)
+    await shot('compare')
+    ok('R-02 Harga, volume dan harga per ml')
+    await go('anggaran','#limit')
+    await el('#limit input').fill('200000')
+    await click('#limit button')
+    assert.match(await el('.v3-budget').innerText(),/128\.333/)
+    await shot('budget')
+    await el('#limit input').fill('100000');await click('#limit button')
+    assert.match(await el('.v3-budget').innerText(),/Melebihi anggaran/)
+    await p.reload()
+    await wait('#limit')
+    assert.match(await el('.v3-budget').innerText(),/28\.333/)
+    ok('R-03 Estimasi 30 hari, selisih dan penyimpanan lokal')
+    await go('asisten','#messages')
+    await click('[data-ask]')
+    await wait('#messages a')
+    assert.match(await el('#messages').innerText(),/Niacinamide/i)
+    await shot('assistant')
+    const cls=await p.evaluate(async()=>{
+        const {classify,respond}=await import('/assets/assistant.js')
+        const examples=[['scan','foto label buram'],['repeat','bahan berulang artinya apa'],['rules','apa arti belum tercakup'],['bpom','nomor bpom'],['cost','anggaran per bulan'],['price','bandingkan harga skincare'],['plan','atur pengingat harian'],['record','bagaimana buka jurnal'],['prefs','kuis kulit'],['archive','cetak pdf'],['privacy','penyimpanan data'],[null,'cuaca pontianak']]
+        return {topics:examples.map(([wanted,s])=>[wanted,s,classify(s)?.[0]||null]),a:await respond('Apakah aman untuk hamil?'),b:await respond('asdfqwerty'),c:await respond('Nikotinamida')}
+    })
+    assert.match(cls.a,/Batas analisis/);assert.match(cls.b,/Belum ada/);assert.match(cls.c,/Niacinamide/i)
+    fs.writeFileSync(path.join(dir,'classifier.json'),JSON.stringify(cls.topics,null,2))
+    ok('R-04 Klasifikasi teks, rujukan bahan, sinonim dan abstensi')
+    await go('bpom','#reg-q')
+    await el('#reg-q').fill('NA18241903540')
+    await wait('#reg-matches [data-shop]')
+    assert.match(await el('#reg-count').innerText(),/^1 hasil/)
+    await shot('bpom')
+    ok('R-05 Pencarian registrasi dan tautan ke situs resmi')
+    await go('pindai','#batch-manual')
+    await click('#batch-manual');await click('#batch-manual')
+    const inputs=[['Pembersih pagi','Aqua, Niacinamide, Glycerin, Panthenol'],['Serum malam','Niacinamide, Zinc PCA, Hyaluronic Acid']]
+    for(const [i,[name,text]] of inputs.entries()){
+        await el('[data-n="'+i+'"]').fill(name)
+        await el('[data-t="'+i+'"]').fill(text)
+        await p.locator('[data-s="'+i+'"]').nth(i*2).check()
+    }
+    await click('#batch-go')
+    assert.match(await el('#batch-error').innerText(),/konfirmasi/)
+    for(const n of [0,1])await el('[data-r="'+n+'"]').check()
+    await shot('multi')
+    await click('#batch-go')
+    await wait('#graph')
+    assert.match(await el('#graph').innerText(),/Niacinamide/)
+    ok('R-06 Dua label, konfirmasi wajib dan analisis pengulangan lintas sesi')
+    const waiting=p.waitForEvent('download')
+    await click('#pdf-download')
+    const download=await waiting
+    await download.saveAs(path.join(dir,'Contoh_Hasil_Rona.pdf'))
+    assert.equal(fs.readFileSync(path.join(dir,'Contoh_Hasil_Rona.pdf')).subarray(0,4).toString(),'%PDF')
+    ok('R-07 Unduh PDF lokal dari hasil sintetis')
+    await go('jelajah','#explore-stats')
+    assert.deepEqual(await p.locator('#explore-stats b').allTextContents(),['2.081.820','1.728.915','352.905','48.051.372'])
+    assert.equal(await p.locator('#csv-part option').count(),21)
+    await shot('explore')
+    ok('R-08 Indeks lengkap dan pembagian ekspor CSV')
+    await go('produk','#library')
+    await el('#origin').selectOption('core')
+    for(const i of [0,1])await p.locator('[data-act=lib-pick]').nth(i).click()
+    await click('[data-act=lib-compare]')
+    await wait('.v3-compare')
+    ok('R-09 Membandingkan pilihan dari katalog')
+    await p.setViewportSize({width:360,height:820})
+    for(const [h,s] of [['analisis','.hero'],['banding','.v3-compare'],['anggaran','#limit'],['bpom','#reg-q'],['asisten','#messages'],['pindai','#batch-manual'],['jelajah','#explore-stats']]){
+        await go(h,s)
+        await shot('mobile-'+h)
+    }
+    ok('R-10 Tujuh halaman lebar 360 piksel')
+    assert.deepEqual(errors,[])
+    fs.writeFileSync(path.join(dir,'rona3.json'),JSON.stringify({browser:b.version(),checks},null,2))
+} catch(e){console.error(p.url(),await el('main').innerText().then(t=>t.slice(-350)));await p.screenshot({path:path.join(dir,'failure.png')});throw e}
+finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
